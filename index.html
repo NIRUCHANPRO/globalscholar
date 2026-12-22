@@ -74,7 +74,7 @@
           <span class="text-sky">Foreign</span> <span class="text-gold">Scholarship</span>
         </h1>
         <p class="hero-desc">
-          Explore verified scholarships worldwide, get personalized AI roadmaps, and never miss a document or deadline! 🚀
+          Explore verified scholarships worldwide, generate personalized AI roadmaps, and never miss a document or deadline! 🚀
         </p>
         <div class="hero-checks">
           <span>✔ Smart Filters</span>
@@ -132,7 +132,7 @@
       </div>
     </section>
 
-    <!-- 3-COLUMN BENTO DASHBOARD (Matches Desktop Mockup) -->
+    <!-- 3-COLUMN BENTO DASHBOARD -->
     <section class="bento-section container">
       <!-- Column 1: Find Scholarships Filter Card -->
       <div id="filterCard" class="glass-card bento-filter">
@@ -214,7 +214,7 @@
       <div class="glass-card bento-featured">
         <button id="carouselPrev" class="carousel-arrow left" aria-label="Previous scholarship">‹</button>
         <div id="carouselContent" class="carousel-body">
-          <div class="loading-box">Loading verified scholarships from GitHub...</div>
+          <div class="loading-box">Loading verified scholarships...</div>
         </div>
         <button id="carouselNext" class="carousel-arrow right" aria-label="Next scholarship">›</button>
         <div id="carouselDots" class="carousel-dots"></div>
@@ -228,7 +228,7 @@
           <h2>AI Roadmap Generator</h2>
         </div>
         <p class="ai-card-sub">
-          Tell us about yourself & target scholarships to get a complete date-wise preparation roadmap!
+          Tell us about your academic profile and target scholarships to get a complete date-wise preparation roadmap!
         </p>
 
         <div class="ai-card-mid">
@@ -255,11 +255,11 @@
       </div>
     </section>
 
-    <!-- HOW IT WORKS + SUBMIT APPEAL BANNER (Matches Image Bottom Strip) -->
+    <!-- HOW IT WORKS + SUBMIT APPEAL BANNER -->
     <section class="action-strip container">
       <div class="glass-card how-card">
         <div class="how-title">
-          <h3>⚡ How It Works?</h3>
+          <h3>⚡ How It Works</h3>
           <p>Get started in just 3 simple steps!</p>
         </div>
         <div class="how-steps">
@@ -301,6 +301,16 @@
       </div>
     </section>
 
+    <!-- ===== ADSTERRA SLOT 1: TOP BANNER (Paste 320x50, 468x60, or 728x90 Banner Code Inside) ===== -->
+    <section class="ad-section container" aria-label="Advertisement">
+      <div class="ad-slot-box glass-card">
+        <span class="ad-label">Sponsored</span>
+        <div class="ad-slot-inner" id="adSlotBannerTop">
+          <!-- PASTE ADSTERRA BANNER 1 SCRIPT HERE -->
+        </div>
+      </div>
+    </section>
+
     <!-- ALL VERIFIED SCHOLARSHIPS GRID -->
     <section id="scholarships" class="section-block container">
       <div class="section-header">
@@ -322,13 +332,23 @@
       <div id="scholarshipsGrid" class="scholarships-grid"></div>
     </section>
 
+    <!-- ===== ADSTERRA SLOT 2: NATIVE BANNER (Best CTR & Responsive on All Devices) ===== -->
+    <section class="ad-section container" aria-label="Advertisement">
+      <div class="ad-slot-box ad-native-box glass-card">
+        <span class="ad-label">Sponsored Opportunities</span>
+        <div class="ad-slot-inner" id="adSlotNativeMid">
+          <!-- PASTE ADSTERRA NATIVE BANNER SCRIPT + CONTAINER DIV HERE -->
+        </div>
+      </div>
+    </section>
+
     <!-- AI ROADMAP STUDIO -->
     <section id="roadmap" class="section-block container">
       <div class="section-header">
         <div>
           <span class="section-tag">🤖 Personalized Strategy Engine</span>
           <h2>AI Scholarship Roadmap Generator</h2>
-          <p class="muted">Apni profile aur target scholarships select karo — exact date-by-date plan aur document checklist turant milega.</p>
+          <p class="muted">Enter your profile and select your target scholarships to get an instant date-by-date action plan and document checklist.</p>
         </div>
       </div>
 
@@ -338,13 +358,13 @@
           <div class="form-row-2">
             <div class="input-group">
               <label for="rmName">Your Name</label>
-              <input type="text" id="rmName" placeholder="e.g. Aarav / Nirwan" required />
+              <input type="text" id="rmName" placeholder="e.g. Alex / Aarav" required />
             </div>
             <div class="input-group">
               <label for="rmLevel">Current Class / Degree</label>
               <select id="rmLevel">
-                <option value="Class 11th / 12th Student">Class 11th / 12th</option>
-                <option value="Undergraduate Student">Undergraduate (BTech/BSc/BA)</option>
+                <option value="High School (Class 11 / 12)">High School (Grade 11 / 12)</option>
+                <option value="Undergraduate Student">Undergraduate (BTech / BSc / BA)</option>
                 <option value="Final Year / Graduate">Final Year / Graduate</option>
                 <option value="Master's Student">Master's Student</option>
               </select>
@@ -369,12 +389,12 @@
 
           <div class="form-row-2">
             <div class="input-group">
-              <label for="rmScore">Current % or CGPA</label>
-              <input type="text" id="rmScore" placeholder="e.g. 92% or 8.8 CGPA" />
+              <label for="rmScore">Current % or GPA</label>
+              <input type="text" id="rmScore" placeholder="e.g. 92% or 3.8 GPA" />
             </div>
             <div class="input-group">
-              <label for="rmLanguage">Language Tests (IELTS/JLPT/etc.)</label>
-              <input type="text" id="rmLanguage" placeholder="e.g. Not taken yet / IELTS 7.0" />
+              <label for="rmLanguage">Language Tests (IELTS / TOEFL / JLPT)</label>
+              <input type="text" id="rmLanguage" placeholder="e.g. Not taken yet / IELTS 7.5" />
             </div>
           </div>
 
@@ -389,7 +409,7 @@
           </div>
 
           <div class="input-group">
-            <label for="rmCustomTargets">Or Type Custom Scholarship Names (Optional)</label>
+            <label for="rmCustomTargets">Or Enter Custom Scholarship Names (Optional)</label>
             <input type="text" id="rmCustomTargets" placeholder="e.g. MEXT Embassy Track, GKS-U, Stipendium Hungaricum" />
           </div>
 
@@ -403,8 +423,8 @@
             <div class="empty-icon">🧭</div>
             <h3>Your Custom Roadmap Will Appear Here</h3>
             <p>
-              Left side mein apni details bharo aur ek ya multiple scholarships select karo.
-              System har scholarship ki <strong>Opening Date</strong> aur <strong>Deadline</strong> ke hisab se batayega ki kis date ko kaunsa document (SOP, LOR, Bonafide, Passport, Exam) ready rakhna hai!
+              Fill in your details on the left and select one or more target scholarships.
+              Our AI analyzes each scholarship's <strong>Opening Date</strong> and <strong>Deadline</strong> to map out exactly when to prepare your SOP, LORs, transcripts, passport, and language exams.
             </p>
           </div>
         </div>
@@ -417,7 +437,7 @@
         <div>
           <span class="section-tag">🔔 Never Miss a Deadline</span>
           <h2>My Scholarship Reminders & Calendar</h2>
-          <p class="muted">Har scholarship ki opening date aur closing deadline ka live countdown + 1-click Google Calendar & Phone Calendar (.ics) alert.</p>
+          <p class="muted">Track live countdowns for every opening date and closing deadline, with 1-click Google Calendar and Phone Calendar (.ics) alerts.</p>
         </div>
         <button id="enableNotifBtn" class="btn btn-primary">🔔 Enable Browser Alerts</button>
       </div>
@@ -438,18 +458,30 @@
         <div class="glass-card resource-card">
           <span class="res-icon">📑</span>
           <h3>Master Document Kit</h3>
-          <p>Passport, 10th/12th Marksheets, Bonafide Certificate, English Medium of Instruction (MOI), SOP, 2 LORs, CV, aur Medical Certificate hamesha scanned PDF (under 2MB) mein rakho.</p>
+          <p>Keep your Passport, Academic Transcripts, Bonafide Certificate, English Medium of Instruction (MOI), SOP, 2 LORs, CV, and Medical Certificate scanned as clean PDFs (under 2MB).</p>
         </div>
         <div class="glass-card resource-card">
           <span class="res-icon">✍️</span>
           <h3>Winning SOP Structure</h3>
-          <p>Hook (tumhara real goal) → Academic & Project Proof → Why This Course & Country → Future Impact. Generic copy-paste kabhi mat karna.</p>
+          <p>Hook (your authentic goal) → Academic & Project Proof → Why This Course & Country → Future Impact. Always tailor each essay and avoid generic copy-paste templates.</p>
         </div>
         <div class="glass-card resource-card">
           <span class="res-icon">🏛️</span>
           <h3>Apostille & Translation</h3>
-          <p>Europe (Italy, Hungary, Germany) ya Japan/Korea ke liye MEA Apostille aur certified translations ko deadline se kam se kam 45 din pehle process mein daal do.</p>
+          <p>For Europe (Italy, Hungary, Germany) and East Asia (Japan, South Korea), initiate apostille legalization and certified translations at least 45 days before the deadline.</p>
         </div>
+      </div>
+
+      <!-- ===== OPTIONAL ADSTERRA SLOT 5: DIRECT SMARTLINK CARD (Replace # with your Adsterra Smartlink URL) ===== -->
+      <div class="glass-card smartlink-bar mt-14">
+        <div>
+          <span class="tag-gold">Partner Resource</span>
+          <h4 class="mt-10">Explore Free Study Abroad Prep & Exam Resources</h4>
+          <p class="muted small-text">Discover curated international student tools, test prep platforms, and study resources.</p>
+        </div>
+        <a href="YOUR_ADSTERRA_SMARTLINK_URL" target="_blank" rel="noopener sponsored" class="btn btn-gold-outline">
+          Explore Resources ↗
+        </a>
       </div>
     </section>
 
@@ -460,7 +492,7 @@
           <span class="section-tag">🚀 Mission</span>
           <h2>Built for Global Dreamers</h2>
           <p class="muted">
-            GlobalScholar AI ek community-powered foreign scholarship hub hai jahan koi bhi verified foreign scholarship suggest kar sakta hai, Admin har entry ko verify karke publish karta hai, aur students apna free AI roadmap aur deadline reminders track kar sakte hain.
+            GlobalScholar AI is a community-powered international scholarship hub where anyone can suggest global opportunities, our admin team verifies every listing before publishing, and students can build free AI roadmaps and track deadline reminders.
           </p>
         </div>
         <div class="about-stats">
@@ -476,6 +508,16 @@
             <strong id="statReminders">0</strong>
             <span>Your Reminders</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ADSTERRA SLOT 3: BOTTOM 300x250 BANNER (Fits Desktop & Mobile Cleanly) ===== -->
+    <section class="ad-section container" aria-label="Advertisement">
+      <div class="ad-slot-box glass-card">
+        <span class="ad-label">Sponsored</span>
+        <div class="ad-slot-inner" id="adSlotBannerBottom">
+          <!-- PASTE ADSTERRA 300x250 BANNER SCRIPT HERE -->
         </div>
       </div>
     </section>
@@ -515,7 +557,7 @@
 
       <div>
         <h4>Stay Updated</h4>
-        <p class="muted small-text mb-10">Get new scholarship alerts & updates!</p>
+        <p class="muted small-text mb-10">Get the latest scholarship alerts and updates!</p>
         <form id="newsletterForm" class="newsletter-form">
           <input type="email" id="newsletterEmail" placeholder="Enter your email" required />
           <button type="submit" class="btn btn-primary">Subscribe</button>
@@ -544,9 +586,9 @@
     <div class="modal-box glass-card">
       <button class="modal-close" onclick="closeModal('submitModal')">✕</button>
       <div class="modal-head">
-        <span class="section-tag">📣 Community Appeal</span>
+        <span class="section-tag">📣 Community Submission</span>
         <h2>Submit a Foreign Scholarship</h2>
-        <p class="muted">Details submit karo — Admin verify karke isey website par live publish kar dega.</p>
+        <p class="muted">Share verified scholarship details below. Our admin team will review and publish it live.</p>
       </div>
 
       <form id="submitForm" class="modal-form">
@@ -617,7 +659,7 @@
 
         <div class="form-row-2">
           <div class="input-group">
-            <label>Official Apply Website URL *</label>
+            <label>Official Website URL *</label>
             <input type="url" name="officialUrl" placeholder="https://..." required />
           </div>
           <div class="input-group">
@@ -629,7 +671,7 @@
         <div class="form-row-2">
           <div class="input-group">
             <label>Banner Image URL (Optional)</label>
-            <input type="url" name="imageUrl" placeholder="https://... (leave blank for auto design)" />
+            <input type="url" name="imageUrl" placeholder="https://... (leave blank for default style)" />
           </div>
           <div class="input-group">
             <label>Your Name (Optional)</label>
@@ -639,20 +681,20 @@
 
         <div class="input-group">
           <label>Required Documents (comma separated)</label>
-          <input type="text" name="documents" placeholder="Passport, Marksheets, SOP, 2 LORs, Medical Form, IELTS" />
+          <input type="text" name="documents" placeholder="Passport, Transcripts, SOP, 2 LORs, Medical Form, IELTS" />
         </div>
 
         <div class="input-group">
           <label>Eligibility Criteria</label>
-          <textarea name="eligibility" rows="2" placeholder="Age limit, minimum percentage, nationality requirements..."></textarea>
+          <textarea name="eligibility" rows="2" placeholder="Age limit, minimum percentage/GPA, nationality requirements..."></textarea>
         </div>
 
         <div class="input-group">
           <label>Description *</label>
-          <textarea name="description" rows="3" placeholder="Short summary of the scholarship & selection process..." required></textarea>
+          <textarea name="description" rows="3" placeholder="Short summary of the scholarship and selection process..." required></textarea>
         </div>
 
-        <button type="submit" class="btn btn-gold w-full">🚀 Submit Appeal for Admin Review</button>
+        <button type="submit" class="btn btn-gold w-full">🚀 Submit for Admin Review</button>
       </form>
     </div>
   </div>
@@ -677,7 +719,7 @@
       <div id="adminLoginView" class="admin-login-box">
         <div class="lock-circle">🔒</div>
         <h2>Secret Admin Panel</h2>
-        <p class="muted">Enter your secure Admin Password to review appeals & manage scholarships.</p>
+        <p class="muted">Enter your secure Admin Password to review submissions and manage scholarships.</p>
         <div class="input-group mt-14">
           <input type="password" id="adminPassInput" placeholder="Enter Admin Password" />
         </div>
@@ -697,7 +739,7 @@
 
         <div class="admin-tabs">
           <button class="admin-tab active" data-tab="pending">
-            ⏳ Pending Appeals <span id="pendingCountBadge" class="badge-pill gold">0</span>
+            ⏳ Pending Submissions <span id="pendingCountBadge" class="badge-pill gold">0</span>
           </button>
           <button class="admin-tab" data-tab="add">➕ Add / Edit Scholarship</button>
           <button class="admin-tab" data-tab="live">
@@ -705,7 +747,7 @@
           </button>
         </div>
 
-        <!-- Tab 1: Pending Appeals -->
+        <!-- Tab 1: Pending Submissions -->
         <div id="adminTabPending" class="admin-tab-panel">
           <div id="adminPendingList" class="admin-list"></div>
         </div>
@@ -829,5 +871,8 @@
   <div id="toastContainer" class="toast-container"></div>
 
   <script src="app.js"></script>
+
+  <!-- ===== ADSTERRA SLOT 4: SOCIAL BAR (Paste Adsterra Social Bar Script Right Below) ===== -->
+  <!-- PASTE ADSTERRA SOCIAL BAR SCRIPT HERE -->
 </body>
 </html>
