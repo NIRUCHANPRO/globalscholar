@@ -122,28 +122,40 @@ function verifyAdmin(password) {
   return String(password || "") === String(expected);
 }
 
-// ==================== AUTO-DISCOVERY MULTI-MODEL AI ENGINE ====================
+// ==================== PER-MODEL AI DISCOVERY & EXECUTION ====================
 
 function extractJSON(raw) {
   if (!raw || typeof raw !== "string") throw new Error("Empty AI response");
-  const cleaned = raw.replace(/```json/gi, "").replace(/```/g, "").trim();
+  // Strip <think>...</think> blocks from reasoning models + markdown code fences
+  const cleaned = raw
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .replace(/```json/gi, "")
+    .replace(/```/g, "")
+    .trim();
+
   const start = cleaned.indexOf("{");
   const end = cleaned.lastIndexOf("}");
   if (start === -1 || end === -1 || end <= start) {
-    throw new Error("AI response did not contain valid JSON");
+    throw new Error("Invalid JSON in AI response");
   }
+
   const parsed = JSON.parse(cleaned.slice(start, end + 1));
   if (!Array.isArray(parsed.milestones) || parsed.milestones.length === 0) {
-    throw new Error("AI JSON missing milestones array");
+    throw new Error("AI response missing milestones");
   }
   return parsed;
 }
 
-async function fetchWithTimeout(url, options = {}, timeoutMs = 8500) {
+async function fetchWithTimeout(url, options = {}, timeoutMs = 8200) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     return await fetch(url, { ...options, signal: controller.signal });
+  } catch (err) {
+    if (err.name === "AbortError") {
+      throw new Error(`Timed out after ${(timeoutMs / 1000).toFixed(1)}s`);
+    }
+    throw err;
   } finally {
     clearTimeout(timer);
   }
@@ -151,35 +163,28 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 8500) {
 
 function buildAIPrompt(profile, targets) {
   const today = new Date().toISOString().split("T")[0];
-  return `You are an elite international scholarship mentor helping a student win fully funded foreign scholarships.
-Generate a deeply personalized, practical, date-specific scholarship roadmap. DO NOT give generic filler advice — tailor every milestone, document, exam, and SOP strategy specifically to this student's academic stage, field, score, language status, and target scholarships/countries.
+  return `You are an expert foreign scholarship advisor. Build a personalized, practical, date-wise scholarship roadmap for this student.
+Today: ${today}
+Student: ${JSON.stringify(profile)}
+Directory Scholarships: ${JSON.stringify(targets)}
 
-Today's Date: ${today}
-
-Student Profile:
-${JSON.stringify(profile, null, 2)}
-
-Selected Scholarships from Directory (use their exact openDate, deadline, and documents if provided):
-${JSON.stringify(targets, null, 2)}
-
-Rules:
-1. If directory scholarships are empty, use the student's "customTargets" or "targetCountries" + "targetDegree" to plan for the real top matching foreign scholarships (e.g., MEXT, GKS, Stipendium Hungaricum, DAAD, Italy DSU, CSC, Erasmus, etc.) with realistic upcoming YYYY-MM-DD dates after ${today}.
-2. Create 6 to 9 chronological milestones sorted by date (YYYY-MM-DD), covering: Profile/Exam prep, School/College documents (Bonafide, MOI, Transcripts, Apostille/Notarization), SOP & LOR drafting, Application Opening Day action, Pre-submission audit, Final Deadline, and Interview/Written test prep.
-3. Make "strategyTips" hyper-specific (4-5 insider tips tailored to their score, field, and target countries).
-4. Make "documentsChecklist" comprehensive (8-12 exact documents needed across their target scholarships).
-5. Return ONLY raw valid JSON (no markdown, no explanation outside JSON) matching this exact schema:
+Instructions:
+- If Directory Scholarships is empty, use customTargets or targetCountries + targetDegree to target real top foreign scholarships (e.g. MEXT, GKS, Stipendium Hungaricum, DAAD, Italy DSU, CSC, etc.) with realistic upcoming YYYY-MM-DD dates after ${today}.
+- Provide 6 to 8 chronological milestones sorted by date (YYYY-MM-DD) covering exams, Bonafide/MOI/Transcripts/Apostille, SOP & LORs, Application Open Date, Final Submission, and Interview prep.
+- Provide 4 specific insider strategyTips and 8-10 required documentsChecklist items.
+- Output ONLY strict raw JSON (no markdown, no extra text):
 {
-  "summary": "3-sentence personalized executive strategy for this student",
-  "strategyTips": ["specific tip 1", "specific tip 2", "specific tip 3", "specific tip 4"],
-  "documentsChecklist": ["doc 1", "doc 2", "doc 3"],
+  "summary": "2-3 sentence personalized strategy summary",
+  "strategyTips": ["tip 1", "tip 2", "tip 3", "tip 4"],
+  "documentsChecklist": ["doc 1", "doc 2"],
   "milestones": [
     {
-      "scholarship": "Exact Scholarship Name",
+      "scholarship": "Scholarship Name",
       "country": "Country",
-      "phase": "Short Phase Label",
+      "phase": "Phase Label",
       "date": "YYYY-MM-DD",
-      "title": "Actionable Milestone Title",
-      "details": "Detailed 2-3 sentence instructions on exactly what to prepare, which document to get signed/attested, and pitfalls to avoid."
+      "title": "Action Title",
+      "details": "2 concise sentences on exact documents/actions to complete."
     }
   ]
 }`;
@@ -187,229 +192,243 @@ Rules:
 
 function scoreGeminiModel(id) {
   const lower = id.toLowerCase();
-  // Skip non-text / specialized models
-  if (/embed|imagen|veo|tts|audio|image|robotics|computer-use|deep-research|lyria|aqa|vision|dialog|transcribe|bisheng/i.test(lower)) {
+  if (/embed|imagen|veo|tts|audio|image|robotics|computer-use|deep-research|lyria|aqa|vision|dialog|transcribe|live|native/i.test(lower)) {
     return -1;
   }
   if (!/^(gemini|gemma)/.test(lower)) return -1;
 
-  // Gemma models as lower-priority fallback
   if (lower.startsWith("gemma")) {
     const gm = lower.match(/gemma-(\d+)/);
-    return 40 + (gm ? parseInt(gm[1], 10) : 0);
+    return 50 + (gm ? parseInt(gm[1], 10) * 5 : 0);
   }
 
-  // Extract Gemini version (e.g., 3.5, 3.1, 3, 2.5)
   const vm = lower.match(/gemini-(\d+(?:\.\d+)?)/);
-  let score = vm ? parseFloat(vm[1]) * 100 : 260;
+  let score = vm ? parseFloat(vm[1]) * 100 : 280;
 
-  if (lower === "gemini-flash-latest") score = 360;
-  if (lower === "gemini-flash-lite-latest") score = 350;
-  if (lower === "gemini-pro-latest") score = 330;
+  if (lower === "gemini-flash-latest") score = 460;
+  if (lower === "gemini-flash-lite-latest") score = 450;
 
-  if (lower.includes("flash") && !lower.includes("lite")) score += 50;
-  else if (lower.includes("lite")) score += 40;
-  else if (lower.includes("pro")) score += 20;
+  if (lower.includes("flash-lite") || lower.includes("lite")) score += 55;
+  else if (lower.includes("flash")) score += 60;
+  else if (lower.includes("pro")) score += 15;
 
-  if (lower.includes("thinking")) score -= 15;
+  if (lower.includes("thinking") || lower.includes("exp")) score -= 25;
   return score;
 }
 
-async function discoverGeminiModels(apiKey) {
-  const res = await fetchWithTimeout(
-    `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}&pageSize=100`,
-    { method: "GET" },
-    4000
-  );
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`ListModels HTTP ${res.status}: ${errText.slice(0, 120)}`);
-  }
-  const data = await res.json();
-  const candidates = (data.models || [])
-    .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
-    .map((m) => m.name.replace(/^models\//, ""))
-    .map((id) => ({ id, score: scoreGeminiModel(id) }))
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .map((x) => x.id);
-
-  // Deduplicate and take top 8 active models
-  return [...new Set(candidates)].slice(0, 8);
-}
-
-async function callGeminiModel(model, apiKey, prompt) {
-  const cleanId = model.replace(/^models\//, "");
-  const isGemma = cleanId.toLowerCase().startsWith("gemma");
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${cleanId}:generateContent?key=${apiKey}`;
-
-  const generationConfig = isGemma
-    ? { temperature: 0.55 }
-    : { temperature: 0.55, responseMimeType: "application/json" };
-
-  const res = await fetchWithTimeout(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig
-    })
-  });
-
-  if (!res.ok) {
-    const errBody = await res.text();
-    throw new Error(`HTTP ${res.status}: ${errBody.slice(0, 140)}`);
-  }
-
-  const json = await res.json();
-  const text = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-  const parsed = extractJSON(text);
-  parsed.engine = `Gemini AI (${cleanId})`;
-  return parsed;
-}
-
-async function discoverGroqModels(apiKey) {
-  const defaults = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
-  try {
-    const res = await fetchWithTimeout(
-      "https://api.groq.com/openai/v1/models",
-      { headers: { Authorization: `Bearer ${apiKey}` } },
-      3500
-    );
-    if (!res.ok) return defaults;
-    const data = await res.json();
-    const list = (data.data || [])
-      .map((m) => m.id)
-      .filter((id) => !/whisper|guard|tts|playai|orpheus|compound/i.test(id));
-    const ordered = [
-      ...defaults.filter((d) => list.includes(d)),
-      ...list.filter((id) => /llama|qwen|gpt-oss|deepseek|mixtral/i.test(id) && !defaults.includes(id))
-    ];
-    return ordered.length ? ordered.slice(0, 5) : defaults;
-  } catch {
-    return defaults;
-  }
-}
-
-async function callGroqModel(model, apiKey, prompt) {
-  const res = await fetchWithTimeout("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`
-    },
-    body: JSON.stringify({
-      model,
-      temperature: 0.5,
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: "You are an expert foreign scholarship advisor. Always respond with strict valid JSON only." },
-        { role: "user", content: prompt }
-      ]
-    })
-  });
-
-  if (!res.ok) {
-    const errBody = await res.text();
-    throw new Error(`HTTP ${res.status}: ${errBody.slice(0, 140)}`);
-  }
-
-  const json = await res.json();
-  const text = json?.choices?.[0]?.message?.content || "";
-  const parsed = extractJSON(text);
-  parsed.engine = `Groq AI (${model})`;
-  return parsed;
-}
-
-async function callOpenRouterModel(model, apiKey, prompt) {
-  const res = await fetchWithTimeout("https://openrouter.ai/api/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`,
-      "HTTP-Referer": "https://globalscholar.ai",
-      "X-Title": "GlobalScholar AI"
-    },
-    body: JSON.stringify({
-      model,
-      temperature: 0.5,
-      messages: [
-        { role: "system", content: "Respond with strict valid JSON only. No markdown." },
-        { role: "user", content: prompt }
-      ]
-    })
-  });
-
-  if (!res.ok) {
-    const errBody = await res.text();
-    throw new Error(`HTTP ${res.status}: ${errBody.slice(0, 140)}`);
-  }
-
-  const json = await res.json();
-  const text = json?.choices?.[0]?.message?.content || "";
-  const parsed = extractJSON(text);
-  parsed.engine = `OpenRouter AI (${model})`;
-  return parsed;
-}
-
-async function generateAIRoadmap(profile, targets) {
-  const geminiKey = process.env.GEMINI_API_KEY;
-  const groqKey = process.env.GROQ_API_KEY;
-  const openRouterKey = process.env.OPENROUTER_API_KEY;
+async function discoverAllCandidates() {
+  const geminiKey = (process.env.GEMINI_API_KEY || "").trim();
+  const groqKey = (process.env.GROQ_API_KEY || "").trim();
+  const openRouterKey = (process.env.OPENROUTER_API_KEY || "").trim();
 
   if (!geminiKey && !groqKey && !openRouterKey) {
-    throw new Error(
-      "Koi bhi AI API Key set nahi hai! Netlify Environment Variables mein GEMINI_API_KEY ya GROQ_API_KEY add karke redeploy karo."
+    throw new Error("Koi bhi AI API key set nahi hai! Netlify Environment Variables mein GEMINI_API_KEY ya GROQ_API_KEY daalo.");
+  }
+
+  const notes = [];
+  const tasks = [];
+
+  // 1. Discover Gemini live models
+  if (geminiKey) {
+    tasks.push(
+      (async () => {
+        try {
+          const res = await fetchWithTimeout(
+            `https://generativelanguage.googleapis.com/v1beta/models?key=${geminiKey}&pageSize=100`,
+            { method: "GET" },
+            3500
+          );
+          if (!res.ok) {
+            const txt = await res.text();
+            notes.push(`Gemini ListModels HTTP ${res.status}: ${txt.slice(0, 120)}`);
+            return [
+              { provider: "gemini", model: "gemini-flash-latest" },
+              { provider: "gemini", model: "gemini-flash-lite-latest" }
+            ];
+          }
+          const data = await res.json();
+          const list = (data.models || [])
+            .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+            .map((m) => m.name.replace(/^models\//, ""))
+            .map((id) => ({ id, score: scoreGeminiModel(id) }))
+            .filter((x) => x.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .map((x) => x.id);
+
+          const unique = [...new Set(list)].slice(0, 7);
+          if (!unique.length) notes.push("Gemini key active hai par koi compatible text model list nahi hua.");
+          return unique.map((model) => ({ provider: "gemini", model }));
+        } catch (err) {
+          notes.push(`Gemini discovery error: ${err.message}`);
+          return [{ provider: "gemini", model: "gemini-flash-latest" }];
+        }
+      })()
     );
   }
 
-  const prompt = buildAIPrompt(profile, targets);
-  const attempts = [];
-
-  // 1. Auto-discover & try live Gemini models (Priority 1)
-  if (geminiKey) {
-    let geminiModels = [];
-    try {
-      geminiModels = await discoverGeminiModels(geminiKey);
-    } catch (err) {
-      attempts.push(`Gemini[ListModels]: ${err.message}`);
-      geminiModels = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-pro-latest"];
-    }
-
-    for (const model of geminiModels) {
-      try {
-        return await callGeminiModel(model, geminiKey, prompt);
-      } catch (err) {
-        attempts.push(`Gemini[${model}]: ${err.message}`);
-      }
-    }
-  }
-
-  // 2. Auto-discover & try Groq models (Fast Backup)
+  // 2. Discover Groq live models
   if (groqKey) {
-    const groqModels = await discoverGroqModels(groqKey);
-    for (const model of groqModels) {
-      try {
-        return await callGroqModel(model, groqKey, prompt);
-      } catch (err) {
-        attempts.push(`Groq[${model}]: ${err.message}`);
-      }
-    }
+    tasks.push(
+      (async () => {
+        const fallback = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
+        try {
+          const res = await fetchWithTimeout(
+            "https://api.groq.com/openai/v1/models",
+            { headers: { Authorization: `Bearer ${groqKey}` } },
+            3000
+          );
+          if (!res.ok) {
+            const txt = await res.text();
+            notes.push(`Groq ListModels HTTP ${res.status}: ${txt.slice(0, 100)}`);
+            return fallback.map((model) => ({ provider: "groq", model }));
+          }
+          const data = await res.json();
+          const ids = (data.data || [])
+            .map((m) => m.id)
+            .filter((id) => !/whisper|guard|tts|playai|orpheus|compound|vision/i.test(id));
+          const ordered = [
+            ...fallback.filter((d) => ids.includes(d)),
+            ...ids.filter((id) => /llama|qwen|gpt-oss|deepseek|mixtral|gemma/i.test(id) && !fallback.includes(id))
+          ];
+          const finalIds = ordered.length ? ordered.slice(0, 5) : fallback;
+          return finalIds.map((model) => ({ provider: "groq", model }));
+        } catch (err) {
+          notes.push(`Groq discovery error: ${err.message}`);
+          return fallback.map((model) => ({ provider: "groq", model }));
+        }
+      })()
+    );
   }
 
   // 3. OpenRouter Free Backup
   if (openRouterKey) {
-    const orModels = ["openrouter/free", "meta-llama/llama-3.3-70b-instruct:free"];
-    for (const model of orModels) {
-      try {
-        return await callOpenRouterModel(model, openRouterKey, prompt);
-      } catch (err) {
-        attempts.push(`OpenRouter[${model}]: ${err.message}`);
-      }
-    }
+    tasks.push(
+      Promise.resolve([
+        { provider: "openrouter", model: "openrouter/free" },
+        { provider: "openrouter", model: "meta-llama/llama-3.3-70b-instruct:free" }
+      ])
+    );
   }
 
-  throw new Error(`Saare AI models fail ho gaye. Details: ${attempts.join(" | ")}`);
+  const results = await Promise.all(tasks);
+  const candidates = results.flat();
+  return { candidates, notes };
+}
+
+async function runSingleAIModel(provider, model, profile, targets) {
+  const prompt = buildAIPrompt(profile, targets);
+
+  if (provider === "gemini") {
+    const apiKey = (process.env.GEMINI_API_KEY || "").trim();
+    if (!apiKey) throw new Error("GEMINI_API_KEY missing");
+    const cleanId = model.replace(/^models\//, "");
+    const isGemma = cleanId.toLowerCase().startsWith("gemma");
+
+    const res = await fetchWithTimeout(
+      `https://generativelanguage.googleapis.com/v1beta/models/${cleanId}:generateContent?key=${apiKey}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: isGemma
+            ? { temperature: 0.5, maxOutputTokens: 2200 }
+            : { temperature: 0.5, maxOutputTokens: 2200, responseMimeType: "application/json" }
+        })
+      },
+      8200
+    );
+
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`HTTP ${res.status}: ${txt.slice(0, 150)}`);
+    }
+    const json = await res.json();
+    const text = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    const parsed = extractJSON(text);
+    parsed.engine = `Gemini AI (${cleanId})`;
+    return parsed;
+  }
+
+  if (provider === "groq") {
+    const apiKey = (process.env.GROQ_API_KEY || "").trim();
+    if (!apiKey) throw new Error("GROQ_API_KEY missing");
+
+    const payload = {
+      model,
+      temperature: 0.45,
+      max_tokens: 2200,
+      messages: [
+        { role: "system", content: "You are a foreign scholarship advisor. Output ONLY raw valid JSON without markdown." },
+        { role: "user", content: prompt }
+      ]
+    };
+    if (/llama/i.test(model)) {
+      payload.response_format = { type: "json_object" };
+    }
+
+    const res = await fetchWithTimeout(
+      "https://api.groq.com/openai/v1/chat/completions",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`
+        },
+        body: JSON.stringify(payload)
+      },
+      8200
+    );
+
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`HTTP ${res.status}: ${txt.slice(0, 150)}`);
+    }
+    const json = await res.json();
+    const text = json?.choices?.[0]?.message?.content || "";
+    const parsed = extractJSON(text);
+    parsed.engine = `Groq AI (${model})`;
+    return parsed;
+  }
+
+  if (provider === "openrouter") {
+    const apiKey = (process.env.OPENROUTER_API_KEY || "").trim();
+    if (!apiKey) throw new Error("OPENROUTER_API_KEY missing");
+
+    const res = await fetchWithTimeout(
+      "https://openrouter.ai/api/v1/chat/completions",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`,
+          "HTTP-Referer": "https://globalscholar.ai",
+          "X-Title": "GlobalScholar AI"
+        },
+        body: JSON.stringify({
+          model,
+          temperature: 0.45,
+          messages: [
+            { role: "system", content: "Output ONLY strict valid JSON. No markdown." },
+            { role: "user", content: prompt }
+          ]
+        })
+      },
+      8200
+    );
+
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`HTTP ${res.status}: ${txt.slice(0, 150)}`);
+    }
+    const json = await res.json();
+    const text = json?.choices?.[0]?.message?.content || "";
+    const parsed = extractJSON(text);
+    parsed.engine = `OpenRouter AI (${model})`;
+    return parsed;
+  }
+
+  throw new Error(`Unsupported provider: ${provider}`);
 }
 
 // ==================== MAIN NETLIFY HANDLER ====================
@@ -456,8 +475,20 @@ exports.handler = async (event) => {
       return respond(200, { ok: true, message: "Subscribed successfully!" });
     }
 
-    if (action === "generate_roadmap") {
-      const roadmap = await generateAIRoadmap(body.profile || {}, body.scholarships || []);
+    // Step 1 of AI Roadmap: Get ranked live models list (super fast)
+    if (action === "ai_models") {
+      const { candidates, notes } = await discoverAllCandidates();
+      return respond(200, { ok: true, candidates, notes });
+    }
+
+    // Step 2 of AI Roadmap: Run ONE specific model inside its own fresh 10s Netlify window
+    if (action === "generate_roadmap_model") {
+      const roadmap = await runSingleAIModel(
+        body.provider,
+        body.model,
+        body.profile || {},
+        body.scholarships || []
+      );
       return respond(200, { ok: true, roadmap });
     }
 
