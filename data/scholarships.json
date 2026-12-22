@@ -1,6 +1,36 @@
 {
   "approved": [
     {
+      "id": "sch_1797927852415_3ujfg",
+      "title": "Study in Saudi Arabia Government Scholarship (External Grants)",
+      "country": "Saudi Arabia",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2027-04-15",
+      "deadline": "2027-05-21",
+      "officialUrl": "https://studyinsaudi.sa/en",
+      "imageUrl": "",
+      "stipend": "100% Tuition Fee Waiver + Monthly Stipend (SAR 850–1,000/month for Bachelor's; SAR 900–1,170/month for Master's; SAR 1,500/month for PhD) + ",
+      "eligibility": "Open to international students from 200+ countries (including India) residing outside Saudi Arabia without a Saudi residency permit (Iqama) at the time of application. Age limits: 17 to 25 years for Bachelor's/Diploma, up to 30 years for Master's, and up to 35 years for PhD. Applicants must hold a recognized qualification with at least a \"Good/Very Good\" grade, not have previously held a Saudi government scholarship, and apply to up to 3 participating Saudi public universities (such as King Saud University, King Abdulaziz University, or Islamic University of Madinah) through the unified Study ",
+      "description": "The Study in Saudi Arabia Government Scholarship (External Scholarship Program), administered by the Saudi Ministry of Education through the unified Study in Saudi platform, offers fully funded scholarships to international students (including Indians) across 27+ Saudi public universities for Diploma, Bachelor's, Master's, and PhD degrees (excluding medical specialties). Full scholarships cover 100% tuition fees, free university housing, comprehensive healthcare, annual round-trip airfare, arrival and book allowances, and a monthly living stipend of SAR 850 to 1,500 depending on the study level. Applicants can apply to up to 3 public universities simultaneously via one online portal.",
+      "documents": [
+        "Online Study in Saudi Application Form",
+        "Valid Passport Copy",
+        "Attested High School / Bachelor's / Master's Certificate & Academic Transcripts",
+        "Medical Fitness Certificate",
+        "Police Clearance / Good Conduct Certificate",
+        "2 Academic Letters of Recommendation (for Master's & PhD)",
+        "Language Proficiency Certificate (IELTS 5.0 / TOEFL iBT 61 for English programs",
+        "or Arabic proficiency / preparatory course enrollment)",
+        "SAT Score (min. 1010 for select universities like King Saud University)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T08:24:12.415Z"
+    },
+    {
       "id": "sch_1797927717672_fbwr9",
       "title": "Heydar Aliyev International Education Grant Program (Azerbaijan Government)",
       "country": "Azerbaijan",
