@@ -1,6 +1,36 @@
 {
   "approved": [
     {
+      "id": "sch_1797925591217_uc29t",
+      "title": "Shanghai Government Scholarship - Type A (SGS China)",
+      "country": "China",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2026-12-01",
+      "deadline": "2027-04-30",
+      "officialUrl": "https://www.study-shanghai.cn/",
+      "imageUrl": "",
+      "stipend": "100% Tuition Fee Waiver + Free On-Campus Accommodation (or RMB 700–1,000/month housing subsidy) + Monthly Living Stipend (RMB 2,500/month fo",
+      "eligibility": "Open to non-Chinese citizens in good health (including Indians) applying to participating higher education institutions in Shanghai (such as Fudan, SJTU, Tongji, ECNU, and Shanghai University). Age limits: under 25 for Bachelor's (with high school diploma), under 35 for Master's (with bachelor's degree), and under 40 for PhD (with master's degree). Applicants must demonstrate strong academic performance (typically GPA 3.0+/4.0), meet language requirements (HSK 4+ for Chinese programs or English proficiency for English-taught programs), and not simultaneously hold any other Chinese government s",
+      "description": "The Shanghai Government Scholarship (SGS) Type A is a prestigious fully funded municipal government scholarship offered by the Shanghai Municipal People's Government for outstanding international students (including Indians) pursuing Bachelor's, Master's, or Doctoral degrees at 20+ leading universities in Shanghai. Category A covers 100% tuition fees, free on-campus accommodation (or monthly housing allowance), comprehensive medical insurance, and a monthly living stipend of RMB 2,500 (UG), RMB 3,000 (Master's), or RMB 3,500 (PhD). Applications are submitted directly through the online admission portal of the chosen Shanghai university.",
+      "documents": [
+        "Online SGS Application Form",
+        "Valid Passport Copy",
+        "Notarized Highest Degree Diploma & Academic Transcripts",
+        "Study Plan or Research Proposal",
+        "2 Letters of Recommendation (from Professors/Associate Professors for PG/PhD)",
+        "Foreigner Physical Examination Form",
+        "Language Proficiency Certificate (HSK 4+ for Chinese-taught or IELTS/TOEFL/MOI for English-taught programs)",
+        "Non-Criminal Record Certificate",
+        "Supervisor Acceptance Letter (Optional/Preferred for PhD)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T07:46:31.217Z"
+    },
+    {
       "id": "sch_1797925434803_yrb70",
       "title": "World in Serbia Project Scholarship (Serbian Government)",
       "country": "Serbia",
