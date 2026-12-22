@@ -373,8 +373,16 @@ $("roadmapForm").addEventListener("submit", async (e) => {
     renderRoadmapOutput(data.roadmap);
     showToast("✨ Personalized Roadmap Ready!");
   } catch (err) {
-    showToast("❌ Error: " + err.message);
+    $("roadmapOutput").innerHTML = `
+      <div class="empty-roadmap">
+        <div class="empty-icon">⚠️</div>
+        <h3>AI Roadmap Generate Nahi Ho Paya</h3>
+        <p class="err-text mt-10">${escapeHtml(err.message)}</p>
+        <p class="muted small-text mt-10">Netlify Environment Variables mein <strong>GEMINI_API_KEY</strong> ya <strong>GROQ_API_KEY</strong> verify karo aur retry dabao.</p>
+      </div>`;
+    showToast("❌ AI Error: " + err.message);
   } finally {
+
     btn.disabled = false;
     btn.textContent = "✨ Generate Personalized AI Roadmap";
   }
