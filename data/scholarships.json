@@ -1,6 +1,37 @@
 {
   "approved": [
     {
+      "id": "sch_1797913670918_xa7zg",
+      "title": "Slovak Government Scholarship (Scholarships of the Government of the Slovak Republic)",
+      "country": "Slovakia",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2027-03-23",
+      "deadline": "2027-05-25",
+      "officialUrl": "https://vladnestipendia.sk",
+      "imageUrl": "",
+      "stipend": "Monthly stipend of €400 (for Bachelor's/Master's) and €734 (for PhD), plus €70/month during the 10-month Slovak language preparatory course.",
+      "eligibility": "Must be a citizen of an eligible developing country (including India) nominated by the Ministry of Education/relevant authorities. Applicants for Bachelor's must have completed 12th grade (higher secondary education); Master's applicants must hold a Bachelor's degree. Must be willing to undergo a 10-month Slovak language preparatory course (unless applying for a program taught in English) and meet university-specific academic standards.",
+      "description": "The Scholarships of the Government of the Slovak Republic are prestigious fully funded awards offered by the Ministry of Education, Research, Development and Youth of the Slovak Republic to support international students from eligible countries (including India) in pursuing full-time Bachelor's, Master's, or PhD degrees at public universities in Slovakia. The scholarship covers full tuition, a monthly living allowance, subsidized hostel accommodation, and a 10-month Slovak language training course prior to university studies. Applications are submitted online via the official portal (vladnestipendia.sk) and processed through diplomatic/governmental nomination channels.",
+      "documents": [
+        "Valid Passport",
+        "Birth Certificate (Apostilled/Superlegalized)",
+        "Class 10th & 12th Marksheets and Passing Certificates (Apostilled & translated into Slovak)",
+        "Bachelor's Degree & Transcripts (for Master's applicants)",
+        "Motivation Letter / SOP",
+        "Two Academic Letters of Recommendation (LORs)",
+        "Curriculum Vitae (CV)",
+        "Medical Health Certificate (confirming fitness to study)",
+        "Signed Application Form from vladnestipendia.sk"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T04:27:50.919Z",
+      "approvedAt": "2026-12-22T04:28:24.411Z"
+    },
+    {
       "id": "sch_1797910305254_4qeks",
       "title": "MEXT Scholarship (Japanese Government Scholarship)",
       "country": "Japan",
@@ -29,38 +60,7 @@
       "createdAt": "2026-12-22T03:33:20.091Z"
     }
   ],
-  "pending": [
-    {
-      "id": "sch_1797913670918_xa7zg",
-      "title": "Slovak Government Scholarship (Scholarships of the Government of the Slovak Republic)",
-      "country": "Slovakia",
-      "degree": "Bachelor's",
-      "field": "All Fields",
-      "funding": "Fully Funded",
-      "type": "Government",
-      "openDate": "2027-03-23",
-      "deadline": "2027-05-25",
-      "officialUrl": "https://vladnestipendia.sk",
-      "imageUrl": "",
-      "stipend": "Monthly stipend of €400 (for Bachelor's/Master's) and €734 (for PhD), plus €70/month during the 10-month Slovak language preparatory course.",
-      "eligibility": "Must be a citizen of an eligible developing country (including India) nominated by the Ministry of Education/relevant authorities. Applicants for Bachelor's must have completed 12th grade (higher secondary education); Master's applicants must hold a Bachelor's degree. Must be willing to undergo a 10-month Slovak language preparatory course (unless applying for a program taught in English) and meet university-specific academic standards.",
-      "description": "The Scholarships of the Government of the Slovak Republic are prestigious fully funded awards offered by the Ministry of Education, Research, Development and Youth of the Slovak Republic to support international students from eligible countries (including India) in pursuing full-time Bachelor's, Master's, or PhD degrees at public universities in Slovakia. The scholarship covers full tuition, a monthly living allowance, subsidized hostel accommodation, and a 10-month Slovak language training course prior to university studies. Applications are submitted online via the official portal (vladnestipendia.sk) and processed through diplomatic/governmental nomination channels.",
-      "documents": [
-        "Valid Passport",
-        "Birth Certificate (Apostilled/Superlegalized)",
-        "Class 10th & 12th Marksheets and Passing Certificates (Apostilled & translated into Slovak)",
-        "Bachelor's Degree & Transcripts (for Master's applicants)",
-        "Motivation Letter / SOP",
-        "Two Academic Letters of Recommendation (LORs)",
-        "Curriculum Vitae (CV)",
-        "Medical Health Certificate (confirming fitness to study)",
-        "Signed Application Form from vladnestipendia.sk"
-      ],
-      "submittedBy": "Community",
-      "verified": false,
-      "createdAt": "2026-12-22T04:27:50.919Z"
-    }
-  ],
+  "pending": [],
   "subscribers": [
     "nirwansharma0@gmail.com"
   ]
