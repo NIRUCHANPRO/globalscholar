@@ -1,6 +1,35 @@
 {
   "approved": [
     {
+      "id": "sch_1797926970907_5v2lu",
+      "title": "Stipendium Hungaricum Scholarship Programme (Hungarian Government)",
+      "country": "Hungary",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2026-12-15",
+      "deadline": "2026-01-15",
+      "officialUrl": "https://stipendiumhungaricum.hu/",
+      "imageUrl": "",
+      "stipend": "100% Tuition Fee Waiver + Monthly Stipend (HUF 43,700/month for Bachelor's/Master's; HUF 140,000–180,000/month for PhD) + Free Dormitory Acc",
+      "eligibility": "Open to citizens of ~100 partner countries (including India) nominated by their national Sending Partner (for India: University Grants Commission - UGC). Applicants must be at least 18 years old by 31 August 2027 (born on or before 31 August 2009). Indian applicants require a minimum of 60% marks in their last completed qualification, must apply online on the Tempus portal by 15 January 2027, and must submit a separate nomination application/hardcopy to UGC New Delhi.",
+      "description": "The Stipendium Hungaricum Scholarship Programme, launched by the Hungarian Government and managed by the Tempus Public Foundation, is one of Europe's most prestigious fully funded scholarships for international students (including Indians) pursuing Bachelor's, Master's, One-Tier Master's, or PhD degrees at top Hungarian universities. The scholarship covers 100% tuition fees, free dormitory accommodation (or a HUF 40,000 monthly housing allowance), medical insurance, and a monthly living stipend of HUF 43,700 (UG/PG) or HUF 140,000–180,000 (PhD). Applicants must submit their online application on the Tempus portal by January 15, 2027, and simultaneously apply for official nomination through their home country's Sending Partner (UGC in India).",
+      "documents": [
+        "Online Tempus Application Form",
+        "Motivation Letter (min. 1 page)",
+        "Proof of Language Proficiency (IELTS/TOEFL or Medium of Instruction Certificate)",
+        "School Certificates & Academic Transcripts (with Certified Translation)",
+        "Valid Passport / National ID Copy",
+        "Medical Certificate (submitted later by nominated applicants)",
+        "Research Plan & Statement of Supervisor (for PhD applicants only)",
+        "UGC Nomination Form & Printout (for Indian applicants)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T08:09:30.907Z"
+    },
+    {
       "id": "sch_1797926836214_e2cas",
       "title": "Innopolis University International Grant / Scholarship (Russia)",
       "country": "Russia",
