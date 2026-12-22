@@ -1,6 +1,35 @@
 {
   "approved": [
     {
+      "id": "sch_1797923819632_ub433",
+      "title": "Global Korea Scholarship (GKS - Korean Government Scholarship)",
+      "country": "South Korea",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2027-09-15",
+      "deadline": "2027-09-30",
+      "officialUrl": "https://www.studyinkorea.go.kr",
+      "imageUrl": "",
+      "stipend": "100% Tuition & Admission Fee Waiver + Round-Trip Economy Airfare + 1-Year Korean Language Training + Monthly Stipend (KRW 1,130,000/month du",
+      "eligibility": "Open to international students from invited countries (including India) whose parents do not hold Korean citizenship. Applicants must be under 25 years of age and have completed (or be expecting to complete) 12 years of high school education. Minimum academic requirement is 80% marks or above (or top 20% of class / 2.64+ on a 4.0 GPA scale). Candidates may apply via either the Embassy Track (up to 3 universities) or University Track (1 university).",
+      "description": "The Global Korea Scholarship for Undergraduate Degrees (GKS-U), administered by NIIED (Korean Ministry of Education), is a prestigious fully funded scholarship for international students (including Indians) pursuing a 4-year Bachelor's or Associate degree in South Korea. The award covers 100% tuition fees, round-trip airfare, health insurance, a mandatory 1-year Korean language program, and a monthly living allowance of KRW 1,130,000 to KRW 1,200,000. Indian students can apply online via the Study in Korea portal through the Embassy Track (Embassy of the Republic of Korea in New Delhi) or directly to a participating Korean university under the University Track.",
+      "documents": [
+        "GKS-U Application Form",
+        "Personal Statement",
+        "Study Plan",
+        "1 Letter of Recommendation",
+        "Apostilled High School (Class 10 & 12) Marks Sheets & Graduation Certificate",
+        "Applicant & Parents Citizenship/Birth Proof (Passport & Birth Certificate)",
+        "Personal Medical Assessment Form",
+        "English or TOPIK Score Certificate (Optional)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T07:16:59.632Z"
+    },
+    {
       "id": "sch_1797923601330_ex47a",
       "title": "JetBrains Foundation CSAI Scholarship (Neapolis University Pafos)",
       "country": "Cyprus",
