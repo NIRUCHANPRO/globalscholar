@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Cosmic Background Effects -->
   <div class="bg-orb bg-orb-1"></div>
   <div class="bg-orb bg-orb-2"></div>
   <div class="bg-grid"></div>
@@ -36,9 +35,9 @@
         <a href="#home" class="nav-link active">🏠 Home</a>
         <a href="#scholarships" class="nav-link">🔍 Scholarships</a>
         <a href="#roadmap" class="nav-link">🗺️ Roadmap</a>
+        <a href="#tools" class="nav-link">🛠️ AI Tools</a>
         <a href="#reminders" class="nav-link">🔔 Reminders</a>
         <a href="#resources" class="nav-link">📄 Resources</a>
-        <a href="#about" class="nav-link">ℹ️ About</a>
       </nav>
 
       <div class="nav-actions">
@@ -55,18 +54,18 @@
       <a href="#home" class="mobile-nav-link">🏠 Home</a>
       <a href="#scholarships" class="mobile-nav-link">🔍 Scholarships</a>
       <a href="#roadmap" class="mobile-nav-link">🗺️ AI Roadmap</a>
+      <a href="#tools" class="mobile-nav-link">🛠️ SOP Reviewer & GPA Tool</a>
       <a href="#reminders" class="mobile-nav-link">🔔 Reminders</a>
       <a href="#resources" class="mobile-nav-link">📄 Resources</a>
-      <a href="#about" class="mobile-nav-link">ℹ️ About</a>
       <div class="mobile-nav-actions">
         <button class="btn btn-admin w-full" onclick="openAdminModal()">🔒 Admin Panel</button>
-        <button class="btn btn-primary w-full" onclick="openSavedModal()">⭐ Saved Scholarships</button>
+        <button class="btn btn-primary w-full" onclick="openSavedModal()">⭐ Saved</button>
       </div>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
   <main id="home">
+    <!-- HERO SECTION -->
     <section class="hero container">
       <div class="hero-left">
         <h1 class="hero-title">
@@ -74,17 +73,16 @@
           <span class="text-sky">Foreign</span> <span class="text-gold">Scholarship</span>
         </h1>
         <p class="hero-desc">
-          Explore verified scholarships worldwide, generate personalized AI roadmaps, and never miss a document or deadline! 🚀
+          Explore verified scholarships worldwide, generate personalized AI roadmaps, review your SOP, and never miss a deadline! 🚀
         </p>
         <div class="hero-checks">
-          <span>✔ Smart Filters</span>
-          <span>✔ AI Roadmap</span>
-          <span>✔ Deadline Reminders</span>
-          <span>✔ Community Verified</span>
+          <span>✔ Smart Match Scores</span>
+          <span>✔ AI Roadmap & SOP Review</span>
+          <span>✔ Side-by-Side Compare</span>
+          <span>✔ Calendar Reminders</span>
         </div>
       </div>
 
-      <!-- Glowing Earth Globe + Graduation Cap Graphic -->
       <div class="hero-center" aria-hidden="true">
         <div class="globe-wrap">
           <div class="globe-ring"></div>
@@ -134,7 +132,6 @@
 
     <!-- 3-COLUMN BENTO DASHBOARD -->
     <section class="bento-section container">
-      <!-- Column 1: Find Scholarships Filter Card -->
       <div id="filterCard" class="glass-card bento-filter">
         <div class="card-head">
           <h2>⚡ Find Scholarships</h2>
@@ -144,9 +141,7 @@
         <div class="filter-grid">
           <div class="filter-field">
             <label for="filterCountry">🌍 Country</label>
-            <select id="filterCountry">
-              <option value="all">All Countries</option>
-            </select>
+            <select id="filterCountry"><option value="all">All Countries</option></select>
           </div>
 
           <div class="filter-field">
@@ -205,12 +200,9 @@
           </div>
         </div>
 
-        <button id="applyFiltersBtn" class="btn btn-primary w-full mt-14">
-          🔍 Find Scholarships →
-        </button>
+        <button id="applyFiltersBtn" class="btn btn-primary w-full mt-14">🔍 Find Scholarships →</button>
       </div>
 
-      <!-- Column 2: Featured Verified Scholarship Carousel -->
       <div class="glass-card bento-featured">
         <button id="carouselPrev" class="carousel-arrow left" aria-label="Previous scholarship">‹</button>
         <div id="carouselContent" class="carousel-body">
@@ -220,7 +212,6 @@
         <div id="carouselDots" class="carousel-dots"></div>
       </div>
 
-      <!-- Column 3: AI Roadmap Generator Promo Card -->
       <div class="glass-card bento-ai">
         <div class="ai-glow-top"></div>
         <div class="ai-card-header">
@@ -233,9 +224,9 @@
 
         <div class="ai-card-mid">
           <ul class="ai-feature-list">
-            <li>✔ Your Academic Profile</li>
             <li>✔ Multi-Scholarship Sync</li>
             <li>✔ Document Checklists</li>
+            <li>✔ Branded PDF Export</li>
             <li>✔ Exact Date Reminders</li>
           </ul>
           <div class="ai-bot-badge" aria-hidden="true">
@@ -266,8 +257,8 @@
           <div class="step-item">
             <span class="step-num">1</span>
             <div>
-              <strong>Explore & Filter</strong>
-              <small>Filter by country, degree & funding</small>
+              <strong>Match & Compare</strong>
+              <small>Check eligibility % & compare top picks</small>
             </div>
           </div>
           <span class="step-arrow">→</span>
@@ -275,7 +266,7 @@
             <span class="step-num">2</span>
             <div>
               <strong>Build AI Roadmap</strong>
-              <small>Get doc & date-wise action plan</small>
+              <small>Get doc plans & AI SOP reviews</small>
             </div>
           </div>
           <span class="step-arrow">→</span>
@@ -301,17 +292,15 @@
       </div>
     </section>
 
-    <!-- ===== ADSTERRA SLOT 1: TOP BANNER (Paste 320x50, 468x60, or 728x90 Banner Code Inside) ===== -->
-    <section class="ad-section container" aria-label="Advertisement">
+    <!-- DYNAMIC AD SLOT 1: TOP BANNER (Managed from Admin Panel) -->
+    <section id="adSectionTop" class="ad-section container hidden" aria-label="Advertisement">
       <div class="ad-slot-box glass-card">
         <span class="ad-label">Sponsored</span>
-        <div class="ad-slot-inner" id="adSlotBannerTop">
-          <!-- PASTE ADSTERRA BANNER 1 SCRIPT HERE -->
-        </div>
+        <div class="ad-slot-inner" id="adSlotBannerTop"></div>
       </div>
     </section>
 
-    <!-- ALL VERIFIED SCHOLARSHIPS GRID -->
+    <!-- ALL VERIFIED SCHOLARSHIPS GRID + ELIGIBILITY MATCHER -->
     <section id="scholarships" class="section-block container">
       <div class="section-header">
         <div>
@@ -322,6 +311,7 @@
         <div class="section-tools">
           <select id="sortSelect" class="compact-select">
             <option value="deadline">Sort: Nearest Deadline</option>
+            <option value="match">Sort: Highest Match %</option>
             <option value="newest">Sort: Recently Added</option>
             <option value="az">Sort: A to Z</option>
           </select>
@@ -329,16 +319,43 @@
         </div>
       </div>
 
+      <!-- Eligibility Match Score Calculator Bar -->
+      <div class="glass-card match-bar">
+        <div class="match-bar-head">
+          <strong>🎯 Instant Eligibility & Match Score</strong>
+          <span class="muted small-text">Enter your quick profile to see your % match on every scholarship card.</span>
+        </div>
+        <div class="match-inputs">
+          <select id="matchDegree">
+            <option value="">Target Degree...</option>
+            <option value="Bachelor's">Bachelor's (UG)</option>
+            <option value="Master's">Master's (PG)</option>
+            <option value="PhD">PhD / Research</option>
+            <option value="High School / Exchange">High School</option>
+          </select>
+          <select id="matchField">
+            <option value="">Field of Study...</option>
+            <option value="STEM / Engineering">STEM / Engineering</option>
+            <option value="Computer Science & AI">CS & AI</option>
+            <option value="Medicine & Health">Medicine</option>
+            <option value="Business & Finance">Business</option>
+            <option value="Arts & Humanities">Arts & Humanities</option>
+          </select>
+          <input type="number" id="matchScore" min="0" max="100" step="0.1" placeholder="Academic % (e.g. 88)" />
+          <input type="text" id="matchCountry" placeholder="Preferred Country (e.g. Japan)" />
+          <button id="calcMatchBtn" class="btn btn-primary">Calculate Match %</button>
+          <button id="clearMatchBtn" class="btn btn-glass">Clear</button>
+        </div>
+      </div>
+
       <div id="scholarshipsGrid" class="scholarships-grid"></div>
     </section>
 
-    <!-- ===== ADSTERRA SLOT 2: NATIVE BANNER (Best CTR & Responsive on All Devices) ===== -->
-    <section class="ad-section container" aria-label="Advertisement">
+    <!-- DYNAMIC AD SLOT 2: NATIVE BANNER (Managed from Admin Panel) -->
+    <section id="adSectionMid" class="ad-section container hidden" aria-label="Advertisement">
       <div class="ad-slot-box ad-native-box glass-card">
         <span class="ad-label">Sponsored Opportunities</span>
-        <div class="ad-slot-inner" id="adSlotNativeMid">
-          <!-- PASTE ADSTERRA NATIVE BANNER SCRIPT + CONTAINER DIV HERE -->
-        </div>
+        <div class="ad-slot-inner" id="adSlotNativeMid"></div>
       </div>
     </section>
 
@@ -348,7 +365,7 @@
         <div>
           <span class="section-tag">🤖 Personalized Strategy Engine</span>
           <h2>AI Scholarship Roadmap Generator</h2>
-          <p class="muted">Enter your profile and select your target scholarships to get an instant date-by-date action plan and document checklist.</p>
+          <p class="muted">Enter your profile and select your target scholarships to get an instant date-by-date plan, checklist, and PDF export.</p>
         </div>
       </div>
 
@@ -363,7 +380,7 @@
             <div class="input-group">
               <label for="rmLevel">Current Class / Degree</label>
               <select id="rmLevel">
-                <option value="High School (Class 11 / 12)">High School (Grade 11 / 12)</option>
+                <option value="High School (Grade 11 / 12)">High School (Grade 11 / 12)</option>
                 <option value="Undergraduate Student">Undergraduate (BTech / BSc / BA)</option>
                 <option value="Final Year / Graduate">Final Year / Graduate</option>
                 <option value="Master's Student">Master's Student</option>
@@ -431,6 +448,81 @@
       </div>
     </section>
 
+    <!-- NEW AI TOOLS SUITE: AI SOP REVIEWER + INTERNATIONAL GPA CONVERTER -->
+    <section id="tools" class="section-block container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">🛠️ Free Applicant Toolkit</span>
+          <h2>AI SOP Reviewer & International GPA Converter</h2>
+          <p class="muted">Polish your Statement of Purpose with AI feedback and instantly convert your grades for US, German, and Japanese scholarships.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <!-- Tool 1: AI SOP & Study Plan Reviewer -->
+        <div class="glass-card tool-card">
+          <div class="tool-head">
+            <span class="tool-badge">📝 AI Admissions Critique</span>
+            <h3>AI SOP & Study Plan Reviewer</h3>
+            <p class="muted small-text">Paste your draft Statement of Purpose to get a score out of 100, key strengths, actionable fixes, and a stronger opening hook.</p>
+          </div>
+
+          <form id="sopReviewForm" class="mt-14">
+            <div class="form-row-2">
+              <div class="input-group">
+                <label for="sopTarget">Target Scholarship / Country</label>
+                <input type="text" id="sopTarget" placeholder="e.g. MEXT Japan / DAAD Germany" required />
+              </div>
+              <div class="input-group">
+                <label for="sopDegreeField">Target Degree & Field</label>
+                <input type="text" id="sopDegreeField" placeholder="e.g. Bachelor's in Computer Science" required />
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="sopDraft">Paste Your SOP / Study Plan Draft *</label>
+              <textarea id="sopDraft" rows="6" placeholder="Paste your Statement of Purpose or Study Plan draft here (min 50 characters)..." required></textarea>
+            </div>
+            <button type="submit" id="reviewSopBtn" class="btn btn-ai w-full">🔍 Review My SOP with AI</button>
+          </form>
+
+          <div id="sopReviewOutput" class="sop-output hidden"></div>
+        </div>
+
+        <!-- Tool 2: International GPA & Grade Converter -->
+        <div class="glass-card tool-card">
+          <div class="tool-head">
+            <span class="tool-badge gold">🧮 Global Grade Calculator</span>
+            <h3>International GPA & Grade Converter</h3>
+            <p class="muted small-text">Convert your Percentage or 10-Point CGPA into US 4.0 GPA, German Bavarian Grade, and Japanese MEXT 3.0 scale.</p>
+          </div>
+
+          <div class="gpa-controls mt-14">
+            <div class="form-row-2">
+              <div class="input-group">
+                <label for="gpaScale">Your Grading System</label>
+                <select id="gpaScale">
+                  <option value="percent">Percentage (0 – 100%)</option>
+                  <option value="cgpa10">10-Point CGPA (0 – 10)</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="gpaInputValue">Your Score</label>
+                <input type="number" id="gpaInputValue" step="0.01" min="0" max="100" value="88" placeholder="e.g. 88" />
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="gpaMinPass">Minimum Passing Score (for German Bavarian Formula)</label>
+              <input type="number" id="gpaMinPass" step="0.1" min="0" max="70" value="40" />
+            </div>
+            <button id="convertGpaBtn" type="button" class="btn btn-primary w-full">⚡ Convert Grades</button>
+          </div>
+
+          <div id="gpaResults" class="gpa-results-grid mt-14"></div>
+          <p class="muted small-text mt-10">Note: Estimates follow standard conversion formulas (including the Modified Bavarian Formula). Official evaluations like WES or uni-assist may vary slightly.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- SMART REMINDERS & CALENDAR ALERTS -->
     <section id="reminders" class="section-block container">
       <div class="section-header">
@@ -472,14 +564,14 @@
         </div>
       </div>
 
-      <!-- ===== OPTIONAL ADSTERRA SLOT 5: DIRECT SMARTLINK CARD (Replace # with your Adsterra Smartlink URL) ===== -->
-      <div class="glass-card smartlink-bar mt-14">
+      <!-- DYNAMIC AD SLOT 5: SMARTLINK CARD (Managed from Admin Panel) -->
+      <div id="smartlinkCard" class="glass-card smartlink-bar mt-14 hidden">
         <div>
           <span class="tag-gold">Partner Resource</span>
-          <h4 class="mt-10">Explore Free Study Abroad Prep & Exam Resources</h4>
+          <h4 id="smartlinkTitleText" class="mt-10">Explore Free Study Abroad Prep & Exam Resources</h4>
           <p class="muted small-text">Discover curated international student tools, test prep platforms, and study resources.</p>
         </div>
-        <a href="YOUR_ADSTERRA_SMARTLINK_URL" target="_blank" rel="noopener sponsored" class="btn btn-gold-outline">
+        <a id="smartlinkAnchor" href="#" target="_blank" rel="noopener sponsored" class="btn btn-gold-outline">
           Explore Resources ↗
         </a>
       </div>
@@ -492,7 +584,7 @@
           <span class="section-tag">🚀 Mission</span>
           <h2>Built for Global Dreamers</h2>
           <p class="muted">
-            GlobalScholar AI is a community-powered international scholarship hub where anyone can suggest global opportunities, our admin team verifies every listing before publishing, and students can build free AI roadmaps and track deadline reminders.
+            GlobalScholar AI is a community-powered international scholarship hub where anyone can suggest global opportunities, our admin team verifies every listing before publishing, and students can build free AI roadmaps, review SOPs, and track deadlines.
           </p>
         </div>
         <div class="about-stats">
@@ -512,13 +604,11 @@
       </div>
     </section>
 
-    <!-- ===== ADSTERRA SLOT 3: BOTTOM 300x250 BANNER (Fits Desktop & Mobile Cleanly) ===== -->
-    <section class="ad-section container" aria-label="Advertisement">
+    <!-- DYNAMIC AD SLOT 3: BOTTOM BANNER (Managed from Admin Panel) -->
+    <section id="adSectionBottom" class="ad-section container hidden" aria-label="Advertisement">
       <div class="ad-slot-box glass-card">
         <span class="ad-label">Sponsored</span>
-        <div class="ad-slot-inner" id="adSlotBannerBottom">
-          <!-- PASTE ADSTERRA 300x250 BANNER SCRIPT HERE -->
-        </div>
+        <div class="ad-slot-inner" id="adSlotBannerBottom"></div>
       </div>
     </section>
   </main>
@@ -542,7 +632,7 @@
           <li><a href="#home">Home</a></li>
           <li><a href="#scholarships">Scholarships</a></li>
           <li><a href="#roadmap">AI Roadmap</a></li>
-          <li><a href="#reminders">Reminders</a></li>
+          <li><a href="#tools">AI SOP & GPA Tools</a></li>
         </ul>
       </div>
 
@@ -571,6 +661,18 @@
     </div>
   </footer>
 
+  <!-- FLOATING COMPARISON TRAY -->
+  <div id="compareBar" class="compare-bar hidden">
+    <div class="compare-bar-info">
+      <strong>⚖️ Compare Scholarships (<span id="compareCount">0</span>/3)</strong>
+      <span id="compareNames" class="muted small-text"></span>
+    </div>
+    <div class="compare-bar-actions">
+      <button id="openCompareModalBtn" class="btn btn-gold">Compare Now →</button>
+      <button id="clearCompareBtn" class="btn btn-glass">Clear</button>
+    </div>
+  </div>
+
   <!-- ==================== MODALS ==================== -->
 
   <!-- 1. SCHOLARSHIP DETAIL MODAL -->
@@ -581,7 +683,19 @@
     </div>
   </div>
 
-  <!-- 2. SUBMIT SCHOLARSHIP APPEAL MODAL (Public Users) -->
+  <!-- 2. SIDE-BY-SIDE COMPARE MODAL -->
+  <div id="compareModal" class="modal-backdrop">
+    <div class="modal-box modal-wide glass-card">
+      <button class="modal-close" onclick="closeModal('compareModal')">✕</button>
+      <div class="modal-head">
+        <span class="section-tag">⚖️ Side-by-Side Comparison</span>
+        <h2>Compare Selected Scholarships</h2>
+      </div>
+      <div id="compareModalBody" class="compare-table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- 3. SUBMIT SCHOLARSHIP APPEAL MODAL -->
   <div id="submitModal" class="modal-backdrop">
     <div class="modal-box glass-card">
       <button class="modal-close" onclick="closeModal('submitModal')">✕</button>
@@ -671,7 +785,7 @@
         <div class="form-row-2">
           <div class="input-group">
             <label>Banner Image URL (Optional)</label>
-            <input type="url" name="imageUrl" placeholder="https://... (leave blank for default style)" />
+            <input type="url" name="imageUrl" placeholder="https://..." />
           </div>
           <div class="input-group">
             <label>Your Name (Optional)</label>
@@ -699,7 +813,7 @@
     </div>
   </div>
 
-  <!-- 3. SAVED SCHOLARSHIPS MODAL -->
+  <!-- 4. SAVED SCHOLARSHIPS MODAL -->
   <div id="savedModal" class="modal-backdrop">
     <div class="modal-box glass-card">
       <button class="modal-close" onclick="closeModal('savedModal')">✕</button>
@@ -710,7 +824,7 @@
     </div>
   </div>
 
-  <!-- 4. SECRET ADMIN PANEL MODAL -->
+  <!-- 5. SECRET ADMIN PANEL MODAL (With Ads Manager Tab!) -->
   <div id="adminModal" class="modal-backdrop">
     <div class="modal-box modal-wide glass-card">
       <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
@@ -719,7 +833,7 @@
       <div id="adminLoginView" class="admin-login-box">
         <div class="lock-circle">🔒</div>
         <h2>Secret Admin Panel</h2>
-        <p class="muted">Enter your secure Admin Password to review submissions and manage scholarships.</p>
+        <p class="muted">Enter your secure Admin Password to review submissions, manage listings, and control Adsterra ad slots.</p>
         <div class="input-group mt-14">
           <input type="password" id="adminPassInput" placeholder="Enter Admin Password" />
         </div>
@@ -739,12 +853,13 @@
 
         <div class="admin-tabs">
           <button class="admin-tab active" data-tab="pending">
-            ⏳ Pending Submissions <span id="pendingCountBadge" class="badge-pill gold">0</span>
+            ⏳ Pending <span id="pendingCountBadge" class="badge-pill gold">0</span>
           </button>
-          <button class="admin-tab" data-tab="add">➕ Add / Edit Scholarship</button>
+          <button class="admin-tab" data-tab="add">➕ Add / Edit</button>
           <button class="admin-tab" data-tab="live">
-            ✅ Live Scholarships <span id="liveCountBadge" class="badge-pill">0</span>
+            ✅ Live <span id="liveCountBadge" class="badge-pill">0</span>
           </button>
+          <button class="admin-tab" data-tab="ads">📢 Ads Manager</button>
         </div>
 
         <!-- Tab 1: Pending Submissions -->
@@ -863,6 +978,75 @@
         <div id="adminTabLive" class="admin-tab-panel hidden">
           <div id="adminLiveList" class="admin-list"></div>
         </div>
+
+        <!-- Tab 4: Adsterra Ads Manager -->
+        <div id="adminTabAds" class="admin-tab-panel hidden">
+          <form id="adminAdsForm" class="modal-form">
+            <div class="rm-summary-box">
+              <strong>📢 Adsterra Live Ad Manager</strong>
+              <p class="small-text muted mt-10">Paste your Adsterra scripts directly below and save. Empty slots stay automatically hidden. Banners run inside isolated containers so multiple banners never clash!</p>
+            </div>
+
+            <label class="check-pill mb-10" style="padding:10px 14px; border-radius:12px;">
+              <input type="checkbox" name="enabled" id="adEnabledToggle" checked />
+              <strong>Enable All Ads on Website</strong>
+            </label>
+
+            <div class="form-row-2">
+              <div class="input-group">
+                <label>Slot 1: Top Banner Ad Size</label>
+                <select name="bannerTopSize">
+                  <option value="728x90">728 x 90 (Leaderboard)</option>
+                  <option value="468x60">468 x 60 (Banner)</option>
+                  <option value="320x50">320 x 50 (Mobile Banner)</option>
+                  <option value="300x250">300 x 250 (Medium Rectangle)</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label>Slot 3: Bottom Banner Ad Size</label>
+                <select name="bannerBottomSize">
+                  <option value="300x250">300 x 250 (Medium Rectangle)</option>
+                  <option value="728x90">728 x 90 (Leaderboard)</option>
+                  <option value="468x60">468 x 60 (Banner)</option>
+                  <option value="320x50">320 x 50 (Mobile Banner)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Slot 1: Top Banner Code (Above Scholarships Grid)</label>
+              <textarea name="bannerTop" rows="3" class="code-input" placeholder="<script> atOptions = { ... }; </script><script src='//.../invoke.js'></script>"></textarea>
+            </div>
+
+            <div class="input-group">
+              <label>Slot 2: Native Banner Code (Between Scholarships & AI Roadmap)</label>
+              <textarea name="nativeMid" rows="3" class="code-input" placeholder="<script async='async' data-cfasync='false' src='//.../invoke.js'></script><div id='container-...'></div>"></textarea>
+            </div>
+
+            <div class="input-group">
+              <label>Slot 3: Bottom Banner Code (Above Footer)</label>
+              <textarea name="bannerBottom" rows="3" class="code-input" placeholder="<script> atOptions = { ... }; </script><script src='//.../invoke.js'></script>"></textarea>
+            </div>
+
+            <div class="input-group">
+              <label>Slot 4: Social Bar Script (Floating High-CPM Bar)</label>
+              <textarea name="socialBar" rows="2" class="code-input" placeholder="<script src='//.../socialbar.js'></script>"></textarea>
+            </div>
+
+            <div class="form-row-2">
+              <div class="input-group">
+                <label>Slot 5: Direct Smartlink URL (Optional)</label>
+                <input type="url" name="smartlinkUrl" placeholder="https://..." />
+              </div>
+              <div class="input-group">
+                <label>Smartlink Card Headline</label>
+                <input type="text" name="smartlinkTitle" placeholder="Explore Free Study Abroad Prep & Exam Resources" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold w-full">💾 Save Ad Settings to GitHub</button>
+          </form>
+        </div>
       </div>
     </div>
   </div>
@@ -871,8 +1055,5 @@
   <div id="toastContainer" class="toast-container"></div>
 
   <script src="app.js"></script>
-
-  <!-- ===== ADSTERRA SLOT 4: SOCIAL BAR (Paste Adsterra Social Bar Script Right Below) ===== -->
-  <!-- PASTE ADSTERRA SOCIAL BAR SCRIPT HERE -->
 </body>
 </html>
