@@ -1,6 +1,33 @@
 {
   "approved": [
     {
+      "id": "sch_1797925835351_ztct9",
+      "title": "Aalto University Excellence Scholarship - Bachelor's (Full Tuition Waiver)",
+      "country": "Finland",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Tuition Waiver",
+      "type": "Merit-Based",
+      "openDate": "2027-01-07",
+      "deadline": "2027-01-22",
+      "officialUrl": "https://www.aalto.fi/en/admission-services/scholarships-and-tuition-fees",
+      "imageUrl": "",
+      "stipend": "100% Tuition Fee Waiver (valued at €15,000/year for 3 years of Bachelor's study; living expenses of ~€800/month are self-funded)",
+      "eligibility": "Open to non-EU/EEA and non-Swiss international students (including Indians) who are liable to pay tuition fees and apply for English-taught 3-year Bachelor's programmes at Aalto University, Finland (Science & Technology, Business & Economics, or Design & Media). Applicants with national high school diplomas (such as CBSE/ISC) are ranked primarily on official SAT or ACT test scores (Admission Round A), while Design & Media applicants are evaluated via pre-assignments and English test scores. No separate scholarship form is required—candidates simply tick the scholarship option on the Studyinfo.",
+      "description": "The Aalto University Excellence Scholarship for Bachelor's students is a competitive merit-based full tuition fee waiver for outstanding non-EU/EEA international students (including Indians) admitted to English-taught undergraduate programmes at Aalto University in Finland. Covering 100% of tuition fees (€15,000 per year) for the standard 3-year Bachelor's degree, the award is evaluated automatically alongside the main admission application on Studyinfo.fi between January 7 and January 22, 2027 (living expenses of at least €800/month must be self-funded).",
+      "documents": [
+        "Online Studyinfo.fi Application Form (with Scholarship Option Selected)",
+        "Valid Passport Copy",
+        "High School (Class 12) Marks Sheets & Graduation Certificate (or Predicted Grades)",
+        "Official SAT or ACT Test Score Report (sent directly by test organizer)",
+        "English Proficiency Certificate (IELTS 6.5 / TOEFL iBT 92 / PTE 68 - required for Design & Media)",
+        "Pre-Assignment Portfolio (for Design & Media only)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T07:50:35.351Z"
+    },
+    {
       "id": "sch_1797925591217_uc29t",
       "title": "Shanghai Government Scholarship - Type A (SGS China)",
       "country": "China",
