@@ -1,6 +1,34 @@
 {
   "approved": [
     {
+      "id": "sch_1797921304660_gzc3c",
+      "title": "MOE Taiwan Scholarship (Ministry of Education Taiwan Scholarship)",
+      "country": "Taiwan",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Partially Funded",
+      "type": "Government",
+      "openDate": "2027-02-01",
+      "deadline": "2027-03-31",
+      "officialUrl": "https://taiwanscholarship.moe.gov.tw/Apply/",
+      "imageUrl": "",
+      "stipend": "Tuition & miscellaneous expenses up to NTD 40,000 per semester + Monthly Stipend: NTD 15,000 (Bachelor's) / NTD 20,000 (Master's & PhD). Air",
+      "eligibility": "Must be a foreign national (including Indian citizens) with a Senior Secondary (Year 12) diploma for Bachelor's or relevant post-secondary degree for Master's/PhD, possessing an excellent academic record and good moral character. Must apply separately for admission to a Taiwanese university. Not open to ROC nationals, current Taiwan university students, exchange/dual-degree students, or recipients of other Taiwan government scholarships.",
+      "description": "The Ministry of Education (MOE) Taiwan Scholarship is a prestigious government scholarship program encouraging outstanding international students (including Indians) to pursue full-time Bachelor's, Master's, or PhD degrees in Taiwan. The award provides up to NTD 40,000 per semester toward tuition and miscellaneous fees, along with a monthly living allowance of NTD 15,000 for undergraduates and NTD 20,000 for postgraduates. Duration is up to 4 years for Bachelor's/PhD and 2 years for Master's. In India, applications are submitted online via the MOE portal and processed through the Taipei Economic and Cultural Center (TECC) in New Delhi.",
+      "documents": [
+        "MOE Online Application Form",
+        "Valid Passport Copy",
+        "Highest Degree Diploma & Academic Transcripts (authenticated)",
+        "English/Mandarin Language Proficiency Certificate (IELTS/TOEFL/MOI or TOCFL)",
+        "Study Plan",
+        "Two Letters of Recommendation",
+        "Proof of University Admission Application"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T06:35:04.665Z"
+    },
+    {
       "id": "sch_1797913670918_xa7zg",
       "title": "Slovak Government Scholarship (Scholarships of the Government of the Slovak Republic)",
       "country": "Slovakia",
