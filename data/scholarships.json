@@ -65,7 +65,7 @@
     "nirwansharma0@gmail.com"
   ],
   "ads": {
-    "enabled": true,
+    "enabled": false,
     "bannerTop": "<script>\n  atOptions = {\n    'key' : 'fce15b05e3c236fc077dfaa24e94342c',\n    'format' : 'iframe',\n    'height' : 90,\n    'width' : 728,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/fce15b05e3c236fc077dfaa24e94342c\"></script>",
     "bannerTopSize": "728x90",
     "nativeMid": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/cea93e9cd69a34b1a4700f387b3259b3\"></script>\n<div id=\"container-cea93e9cd69a34b1a4700f387b3259b3\"></div>",
