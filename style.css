@@ -1238,3 +1238,62 @@ body {
   .filter-grid { grid-template-columns: 1fr; }
   .about-stats { grid-template-columns: 1fr; }
 }
+
+/* ==================== ADSTERRA RESPONSIVE AD SLOTS ==================== */
+.ad-section {
+  margin: 18px auto 26px;
+}
+.ad-slot-box {
+  padding: 12px 14px 16px;
+  text-align: center;
+  border-color: rgba(148, 163, 184, 0.18);
+  background: rgba(7, 17, 38, 0.62);
+  overflow: hidden;
+}
+.ad-label {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.ad-slot-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  min-height: 60px;
+  overflow-x: auto;
+}
+.ad-slot-inner iframe,
+.ad-slot-inner img {
+  max-width: 100% !important;
+  border-radius: 10px;
+}
+.ad-native-box {
+  padding: 16px;
+}
+.smartlink-bar {
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-color: rgba(251, 191, 36, 0.3);
+}
+@media (max-width: 768px) {
+  .ad-slot-box {
+    padding: 10px 8px 12px;
+  }
+  .smartlink-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .smartlink-bar .btn {
+    width: 100%;
+  }
+}
+
