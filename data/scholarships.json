@@ -1,6 +1,5 @@
 {
-  "approved": [],
-  "pending": [
+  "approved": [
     {
       "id": "sch_1797910305254_4qeks",
       "title": "MEXT Scholarship (Japanese Government Scholarship)",
@@ -26,9 +25,11 @@
         "Passport Size Photo"
       ],
       "submittedBy": "Community",
-      "verified": false,
-      "createdAt": "2026-12-22T03:31:45.255Z"
+      "verified": true,
+      "createdAt": "2026-12-22T03:31:45.255Z",
+      "approvedAt": "2026-12-22T03:32:36.332Z"
     }
   ],
+  "pending": [],
   "subscribers": []
 }
