@@ -1,6 +1,35 @@
 {
   "approved": [
     {
+      "id": "sch_1797925282406_p0142",
+      "title": "Mexican Government Excellence Scholarship (AMEXCID)",
+      "country": "Mexico",
+      "degree": "Master's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2027-05-21",
+      "deadline": "2027-06-22",
+      "officialUrl": "https://www.gob.mx/amexcid/acciones-y-programas/becas-para-extranjeros-29785",
+      "imageUrl": "",
+      "stipend": "100% Tuition & Registration Fee Waiver + Monthly Living Stipend (MXN 14,264.88/month for Master's & Mobility; MXN 17,831.10/month for PhD & ",
+      "eligibility": "Open to citizens of 170+ eligible countries (including India) pursuing Master's degrees, PhD/Postdoctoral research stays, or Undergraduate/Graduate academic mobility programs at 90+ participating Mexican higher education institutions. Applicants must hold a minimum GPA of 8.5/10 (85% or equivalent) in their last completed degree and must first obtain an unconditional acceptance letter (less than 60 days old) from a participating Mexican university before applying online on the SIGCA portal.",
+      "description": "The Mexican Government Excellence Scholarship for Foreigners, administered by the Mexican Agency for International Development Cooperation (AMEXCID) under the Ministry of Foreign Affairs (SRE), supports international students (including Indians) pursuing Master's degrees, Doctoral/Postdoctoral research stays, or academic mobility across 90+ accredited Mexican universities. The award covers 100% tuition and registration fees, visa fee exemption, medical insurance (from the 7th month), and a monthly stipend of MXN 14,264.88 (Master's/Mobility) or MXN 17,831.10 (PhD/Postdoc). Applicants must first secure a university acceptance letter and then submit their application in Spanish via the online SIGCA portal.",
+      "documents": [
+        "Online SIGCA Application Form (in Spanish)",
+        "Unconditional University Acceptance Letter (issued within 60 days of application)",
+        "Apostilled Academic Degree & Transcripts (translated into Spanish)",
+        "Valid Passport Copy",
+        "Curriculum Vitae (CV in Spanish)",
+        "Motivation Letter / Study Plan (in Spanish)",
+        "Medical Certificate",
+        "Spanish Language Proficiency Proof (or enrollment in Spanish language track)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T07:41:22.406Z"
+    },
+    {
       "id": "sch_1797925035954_5dkic",
       "title": "Stefan Banach NAWA Scholarship (Polish Technical & Public Universities)",
       "country": "Poland",
