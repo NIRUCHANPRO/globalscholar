@@ -63,5 +63,16 @@
   "pending": [],
   "subscribers": [
     "nirwansharma0@gmail.com"
-  ]
+  ],
+  "ads": {
+    "enabled": true,
+    "bannerTop": "<script>\n  atOptions = {\n    'key' : 'fce15b05e3c236fc077dfaa24e94342c',\n    'format' : 'iframe',\n    'height' : 90,\n    'width' : 728,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/fce15b05e3c236fc077dfaa24e94342c\"></script>",
+    "bannerTopSize": "728x90",
+    "nativeMid": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/cea93e9cd69a34b1a4700f387b3259b3\"></script>\n<div id=\"container-cea93e9cd69a34b1a4700f387b3259b3\"></div>",
+    "bannerBottom": "<script>\n  atOptions = {\n    'key' : 'ae9dba995bc8f0cf23986d15acef79b6',\n    'format' : 'iframe',\n    'height' : 50,\n    'width' : 320,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/ae9dba995bc8f0cf23986d15acef79b6\"></script>",
+    "bannerBottomSize": "320x50",
+    "socialBar": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/02fc8cc75048a03ac49d4bff4b8a3078\"></script>",
+    "smartlinkUrl": "https://araplhn.org/4/8e8add1b3ac1718d0c1824885cf8a9e0",
+    "smartlinkTitle": "Explore Free Study Abroad Prep & Exam Resources"
+  }
 }
