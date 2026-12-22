@@ -1,6 +1,35 @@
 {
   "approved": [
     {
+      "id": "sch_1797928894336_5w4ns",
+      "title": "University of Science and Technology Beijing (USTB) Chancellor's Undergraduate Scholarship",
+      "country": "China",
+      "degree": "Bachelor's",
+      "field": "STEM / Engineering",
+      "funding": "Fully Funded",
+      "type": "University",
+      "openDate": "2026-12-15",
+      "deadline": "2027-04-30",
+      "officialUrl": "https://ustb.edu.cn",
+      "imageUrl": "",
+      "stipend": "100% Tuition Fee Waiver + Free On-Campus Dormitory + Monthly Living Stipend (RMB 2,500/month) + Comprehensive Medical Insurance",
+      "eligibility": "Open to non-Chinese citizens under 25 years of age (including Indians) holding a valid high school diploma with strong grades (75%+). No SAT is required, and English-taught Bachelor's programs accept an official Medium of Instruction (MOI) certificate from an English-medium high school in place of IELTS/TOEFL.",
+      "description": "The USTB Chancellor's Scholarship at the University of Science and Technology Beijing offers fully funded English-taught Bachelor's degrees for high-achieving international students (including Indians). The award covers 100% tuition fees, free on-campus accommodation, medical insurance, and a RMB 2,500 monthly stipend—requiring no SAT and accepting an MOI certificate instead of IELTS/TOEFL.",
+      "documents": [
+        "Online USTB Admission & Scholarship Form",
+        "Valid Passport Copy",
+        "Notarized High School (Class 12) Diploma & Transcripts",
+        "Medium of Instruction (MOI) Certificate",
+        "Study Plan (min. 600 words)",
+        "1–2 Letters of Recommendation",
+        "Foreigner Physical Examination Form",
+        "Non-Criminal Record Certificate"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T08:41:34.336Z"
+    },
+    {
       "id": "sch_1797928753048_fskrn",
       "title": "Albukhary International University (AIU) Full Undergraduate Scholarship",
       "country": "Malaysia",
