@@ -1,6 +1,34 @@
 {
   "approved": [
     {
+      "id": "sch_1797925035954_5dkic",
+      "title": "Stefan Banach NAWA Scholarship (Polish Technical & Public Universities)",
+      "country": "Poland",
+      "degree": "Master's",
+      "field": "STEM / Engineering",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2027-03-30",
+      "deadline": "2027-05-08",
+      "officialUrl": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme",
+      "imageUrl": "",
+      "stipend": "100% Tuition Fee Waiver at Public Universities + Monthly Living Stipend (PLN 2,500/month) + One-Time Travel/Relocation Allowance (PLN 2,500)",
+      "eligibility": "Open to citizens of developing countries (including India) without Polish citizenship who hold (or will complete by July 2027) a Bachelor's degree obtained no earlier than 2025 and do not already hold a Master's degree. Applicants must apply for full-time Master's (second-cycle) programs at Polish public universities (such as Warsaw University of Technology, AGH University of Krakow, or Wrocław Tech). Minimum B2 English proficiency (for English-taught courses) or B1/B2 Polish proficiency is required.",
+      "description": "The Stefan Banach Scholarship Programme, jointly funded by the Ministry of Foreign Affairs and the Polish National Agency for Academic Exchange (NAWA), supports international students from eligible countries (including India) pursuing full-time Master's degrees at Polish public and technical universities. Selected scholars receive a 100% tuition fee waiver at public institutions, a monthly living allowance of PLN 2,500, and a one-time PLN 2,500 travel allowance. Applications are submitted online via the NAWA ICT system alongside a short 1–3 minute motivation video and separate admission application to the chosen Polish university.",
+      "documents": [
+        "Online NAWA Application Form",
+        "Valid Passport Copy",
+        "Bachelor's Degree Diploma & Academic Transcripts (or Graduation Certificate)",
+        "Proof of University Application/Contact",
+        "Language Proficiency Certificate (B2 English or B1/B2 Polish)",
+        "1–3 Minute Motivation Video (in English or Polish)",
+        "Recommendation Letter from Polish Embassy (Optional)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T07:37:15.964Z"
+    },
+    {
       "id": "sch_1797924600199_7fp7i",
       "title": "Kazakhstan Government Scholarship (Study in Kazakhstan)",
       "country": "Kazakhstan",
