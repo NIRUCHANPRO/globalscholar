@@ -30,22 +30,21 @@ function showToast(msg) {
   el.className = "toast";
   el.textContent = msg;
   box.appendChild(el);
-  setTimeout(() => el.remove(), 3600);
+  setTimeout(() => el.remove(), 4500);
 }
 
 function daysUntil(dateStr) {
   if (!dateStr) return null;
   const target = new Date(dateStr + "T23:59:59");
   if (isNaN(target.getTime())) return null;
-  const diff = Math.ceil((target.getTime() - Date.now()) / 86400000);
-  return diff;
+  return Math.ceil((target.getTime() - Date.now()) / 86400000);
 }
 
 function formatDate(dateStr) {
   if (!dateStr) return "TBA";
   const d = new Date(dateStr);
   if (isNaN(d.getTime())) return dateStr;
-  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  return d.toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
 }
 
 function openModal(id) { $(id).classList.add("open"); }
@@ -59,17 +58,36 @@ window.openSavedModal = () => {
 };
 window.closeModal = closeModal;
 
+async function safePostJSON(payload) {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const text = await res.text();
+  let data = {};
+  try {
+    data = JSON.parse(text);
+  } catch {
+    data = { error: text.slice(0, 180) || `HTTP ${res.status}` };
+  }
+  if (!res.ok || !data.ok) {
+    throw new Error(data.error || data.errorMessage || `HTTP ${res.status}`);
+  }
+  return data;
+}
+
 // ==================== API FETCHING ====================
 async function fetchScholarships() {
   try {
     const res = await fetch(`${API_URL}?action=list`);
     const data = await res.json();
-    if (!res.ok || !data.ok) throw new Error(data.error || "Failed to load");
+    if (!res.ok || !data.ok) throw new Error(data.error || "Failed to load scholarships");
     state.scholarships = data.approved || [];
   } catch (err) {
     console.error(err);
     state.scholarships = [];
-    showToast("⚠️ Backend connect nahi hua. Netlify Env Variables check karo.");
+    showToast("⚠️ Could not connect to the backend. Please verify your Netlify configuration.");
   }
 
   populateCountryFilter();
@@ -83,7 +101,8 @@ function populateCountryFilter() {
   const select = $("filterCountry");
   const current = select.value;
   const countries = [...new Set(state.scholarships.map((s) => s.country).filter(Boolean))].sort();
-  select.innerHTML = `<option value="all">All Countries</option>` +
+  select.innerHTML =
+    `<option value="all">All Countries</option>` +
     countries.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
   if (countries.includes(current)) select.value = current;
 }
@@ -150,7 +169,7 @@ function renderCarousel() {
         <div style="font-size:2.4rem; margin-bottom:8px;">🌍</div>
         <h3 style="margin-bottom:6px;">No Scholarships Published Yet</h3>
         <p class="muted small-text" style="margin-bottom:14px;">
-          Directory abhi bilkul fresh hai! Koi bhi scholarship appeal submit karo ya Admin Panel se add karo.
+          The directory is freshly launched! Submit a scholarship suggestion or publish your first listing from the Admin Panel.
         </p>
         <div class="featured-actions" style="justify-content:center;">
           <button class="btn btn-gold" onclick="openSubmitModal()">📣 Submit First Scholarship</button>
@@ -210,7 +229,7 @@ function renderGrid() {
       <div class="glass-card empty-state">
         <div style="font-size:2.4rem; margin-bottom:8px;">🔎</div>
         <h3>No Matching Scholarships Found</h3>
-        <p class="muted mt-10">Filters reset karke try karo, ya apni taraf se koi foreign scholarship suggest karo!</p>
+        <p class="muted mt-10">Try resetting your filters, or suggest a foreign scholarship to help the community!</p>
         <button class="btn btn-gold mt-14" onclick="openSubmitModal()">📣 Submit a Scholarship</button>
       </div>`;
     return;
@@ -316,14 +335,14 @@ function renderSavedModal() {
       </div>`
         )
         .join("")
-    : `<p class="muted">Abhi koi scholarship save nahi ki hai.</p>`;
+    : `<p class="muted">You haven't saved any scholarships yet.</p>`;
 }
 
-// ==================== AI ROADMAP GENERATOR ====================
+// ==================== AI ROADMAP GENERATOR (MULTI-MODEL RELAY) ====================
 function renderRoadmapCheckboxes() {
   const box = $("rmScholarshipsList");
   if (!state.scholarships.length) {
-    box.innerHTML = `<span class="muted small-text">Abhi directory mein scholarships nahi hain — neeche custom scholarship names likh sakte ho!</span>`;
+    box.innerHTML = `<span class="muted small-text">No scholarships are listed in the directory yet — you can enter custom scholarship names below.</span>`;
     return;
   }
   box.innerHTML = state.scholarships
@@ -335,25 +354,6 @@ function renderRoadmapCheckboxes() {
       </label>`
     )
     .join("");
-}
-
-async function safePostJSON(payload) {
-  const res = await fetch(API_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
-  const text = await res.text();
-  let data = {};
-  try {
-    data = JSON.parse(text);
-  } catch {
-    data = { error: text.slice(0, 180) || `HTTP ${res.status}` };
-  }
-  if (!res.ok || !data.ok) {
-    throw new Error(data.error || data.errorMessage || `HTTP ${res.status}`);
-  }
-  return data;
 }
 
 $("roadmapForm").addEventListener("submit", async (e) => {
@@ -380,25 +380,23 @@ $("roadmapForm").addEventListener("submit", async (e) => {
     <div class="empty-roadmap">
       <div class="empty-icon">🤖</div>
       <h3>Connecting to AI Engine...</h3>
-      <p id="aiProgressText" class="muted mt-10">Checking active Gemini / Groq models...</p>
+      <p id="aiProgressText" class="muted mt-10">Discovering active AI models...</p>
     </div>`;
 
   try {
-    // 1. Fetch active models list
     const discovery = await safePostJSON({ action: "ai_models" });
     const candidates = discovery.candidates || [];
     if (!candidates.length) {
-      throw new Error((discovery.notes || []).join(" | ") || "Koi bhi active AI model nahi mila.");
+      throw new Error((discovery.notes || []).join(" | ") || "No active AI models were found.");
     }
 
     const attemptLogs = [];
     let generatedRoadmap = null;
 
-    // 2. Try each model one-by-one in its own fresh Netlify timeout window
     for (let i = 0; i < candidates.length; i++) {
       const c = candidates[i];
       const statusMsg = `Trying AI Model ${i + 1}/${candidates.length}: ${c.provider.toUpperCase()} — ${c.model}...`;
-      btn.textContent = `⏳ AI (${i + 1}/${candidates.length})...`;
+      btn.textContent = `⏳ Generating (${i + 1}/${candidates.length})...`;
       const progressEl = $("aiProgressText");
       if (progressEl) progressEl.textContent = statusMsg;
 
@@ -418,27 +416,26 @@ $("roadmapForm").addEventListener("submit", async (e) => {
     }
 
     if (!generatedRoadmap) {
-      throw new Error(`Saare ${candidates.length} models try kiye par fail rahe:\n` + attemptLogs.join(" | "));
+      throw new Error(`Tried all ${candidates.length} AI models, but none succeeded: ` + attemptLogs.join(" | "));
     }
 
     state.lastRoadmap = generatedRoadmap;
     renderRoadmapOutput(generatedRoadmap);
-    showToast(`✨ Roadmap ready via ${generatedRoadmap.engine}!`);
+    showToast(`✨ Personalized roadmap ready via ${generatedRoadmap.engine}!`);
   } catch (err) {
     $("roadmapOutput").innerHTML = `
       <div class="empty-roadmap">
         <div class="empty-icon">⚠️</div>
-        <h3>AI Roadmap Generate Nahi Ho Paya</h3>
+        <h3>Unable to Generate AI Roadmap</h3>
         <p class="err-text mt-10" style="word-break:break-word;">${escapeHtml(err.message)}</p>
-        <p class="muted small-text mt-10">Tip: Google AI Studio se standard <strong>AIza...</strong> key (<code>GEMINI_API_KEY</code>) aur Groq se <strong>gsk_...</strong> key (<code>GROQ_API_KEY</code>) Netlify Env mein rakho.</p>
+        <p class="muted small-text mt-10">Tip: Ensure a valid <strong>GEMINI_API_KEY</strong> or <strong>GROQ_API_KEY</strong> is set in Netlify Environment Variables and try again.</p>
       </div>`;
-    showToast("❌ AI Error");
+    showToast("❌ AI roadmap generation failed.");
   } finally {
     btn.disabled = false;
     btn.textContent = "✨ Generate Personalized AI Roadmap";
   }
 });
-
 
 function renderRoadmapOutput(rm) {
   const milestonesHtml = (rm.milestones || [])
@@ -597,7 +594,7 @@ function renderReminders() {
     box.innerHTML = `
       <div class="glass-card empty-state">
         <h3>No Active Reminders</h3>
-        <p class="muted mt-10">Kisi bhi scholarship par <strong>🔔 Remind</strong> dabao ya AI Roadmap se saare dates ek saath sync kar lo.</p>
+        <p class="muted mt-10">Click <strong>🔔 Remind</strong> on any scholarship card, or sync all milestone dates at once from your AI Roadmap.</p>
       </div>`;
     return;
   }
@@ -625,17 +622,17 @@ function renderReminders() {
 }
 
 $("enableNotifBtn").addEventListener("click", async () => {
-  if (!("Notification" in window)) return showToast("Browser notifications supported nahi hain.");
+  if (!("Notification" in window)) return showToast("Browser notifications are not supported on this device.");
   const perm = await Notification.requestPermission();
   if (perm === "granted") {
-    new Notification("GlobalScholar AI 🔔", { body: "Deadline alerts active ho gaye hain!" });
+    new Notification("GlobalScholar AI 🔔", { body: "Your scholarship deadline alerts are now active!" });
     showToast("🔔 Browser alerts enabled!");
   } else {
-    showToast("Notification permission allow nahi hui.");
+    showToast("Notification permission was not granted.");
   }
 });
 
-// ==================== PUBLIC SCHOLARSHIP APPEAL FORM ====================
+// ==================== PUBLIC SCHOLARSHIP SUBMISSION FORM ====================
 $("submitForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const fd = new FormData(e.target);
@@ -645,21 +642,15 @@ $("submitForm").addEventListener("submit", async (e) => {
   btn.textContent = "Submitting...";
 
   try {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "submit", scholarship })
-    });
-    const data = await res.json();
-    if (!res.ok || !data.ok) throw new Error(data.error || "Submission failed");
+    await safePostJSON({ action: "submit", scholarship });
     e.target.reset();
     closeModal("submitModal");
-    showToast("✅ Appeal submitted! Admin verify karke publish kar dega.");
+    showToast("✅ Submission received! An admin will verify and publish it soon.");
   } catch (err) {
     showToast("❌ " + err.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = "🚀 Submit Appeal for Admin Review";
+    btn.textContent = "🚀 Submit for Admin Review";
   }
 });
 
@@ -668,14 +659,7 @@ $("adminLoginBtn").addEventListener("click", async () => {
   const pass = $("adminPassInput").value;
   $("adminLoginErr").textContent = "";
   try {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "admin_login", password: pass })
-    });
-    const data = await res.json();
-    if (!res.ok || !data.ok) throw new Error(data.error || "Invalid password");
-
+    const data = await safePostJSON({ action: "admin_login", password: pass });
     state.adminPassword = pass;
     state.adminApproved = data.approved || [];
     state.adminPending = data.pending || [];
@@ -683,7 +667,7 @@ $("adminLoginBtn").addEventListener("click", async () => {
     $("adminLoginView").classList.add("hidden");
     $("adminDashboardView").classList.remove("hidden");
     renderAdminLists();
-    showToast("🛡️ Welcome Admin!");
+    showToast("🛡️ Welcome, Admin!");
   } catch (err) {
     $("adminLoginErr").textContent = err.message;
   }
@@ -723,14 +707,14 @@ function renderAdminLists() {
         <p class="muted small-text mt-10">${escapeHtml(s.country)} • ${escapeHtml(s.degree)} • ${escapeHtml(s.funding)} • Deadline: ${formatDate(s.deadline)}</p>
         <p class="small-text mt-10">${escapeHtml(s.description)}</p>
         <div class="admin-item-actions">
-          <a href="${escapeHtml(s.officialUrl)}" target="_blank" class="btn btn-glass">🔗 Check Official Link</a>
+          <a href="${escapeHtml(s.officialUrl)}" target="_blank" rel="noopener" class="btn btn-glass">🔗 Check Official Link</a>
           <button class="btn btn-success" onclick="adminAction('admin_approve', '${s.id}')">✅ Approve & Publish</button>
           <button class="btn btn-danger" onclick="adminAction('admin_reject', '${s.id}')">✕ Reject</button>
         </div>
       </div>`
         )
         .join("")
-    : `<p class="muted">Koi pending appeal nahi hai.</p>`;
+    : `<p class="muted">No pending submissions to review.</p>`;
 
   $("adminLiveList").innerHTML = state.adminApproved.length
     ? state.adminApproved
@@ -746,19 +730,12 @@ function renderAdminLists() {
       </div>`
         )
         .join("")
-    : `<p class="muted">Abhi koi live scholarship nahi hai.</p>`;
+    : `<p class="muted">No live scholarships published yet.</p>`;
 }
 
 window.adminAction = async (action, id) => {
   try {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action, password: state.adminPassword, id })
-    });
-    const data = await res.json();
-    if (!res.ok || !data.ok) throw new Error(data.error || "Action failed");
-
+    const data = await safePostJSON({ action, password: state.adminPassword, id });
     state.adminApproved = data.approved || [];
     state.adminPending = data.pending || [];
     state.scholarships = state.adminApproved;
@@ -767,7 +744,7 @@ window.adminAction = async (action, id) => {
     applyFilters();
     renderRoadmapCheckboxes();
     updateStats();
-    showToast("✅ GitHub database updated!");
+    showToast("✅ Database updated successfully!");
   } catch (err) {
     showToast("❌ " + err.message);
   }
@@ -799,14 +776,7 @@ $("adminAddForm").addEventListener("submit", async (e) => {
   btn.textContent = "Saving to GitHub...";
 
   try {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "admin_save", password: state.adminPassword, scholarship })
-    });
-    const data = await res.json();
-    if (!res.ok || !data.ok) throw new Error(data.error || "Save failed");
-
+    const data = await safePostJSON({ action: "admin_save", password: state.adminPassword, scholarship });
     state.adminApproved = data.approved || [];
     state.scholarships = state.adminApproved;
     e.target.reset();
@@ -816,7 +786,7 @@ $("adminAddForm").addEventListener("submit", async (e) => {
     applyFilters();
     renderRoadmapCheckboxes();
     updateStats();
-    showToast("🚀 Scholarship live on website!");
+    showToast("🚀 Scholarship published live!");
   } catch (err) {
     showToast("❌ " + err.message);
   } finally {
@@ -830,13 +800,7 @@ $("newsletterForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const email = $("newsletterEmail").value.trim();
   try {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "subscribe", email })
-    });
-    const data = await res.json();
-    if (!res.ok || !data.ok) throw new Error(data.error);
+    await safePostJSON({ action: "subscribe", email });
     e.target.reset();
     showToast("✅ Subscribed for scholarship alerts!");
   } catch (err) {
@@ -889,7 +853,6 @@ $("carouselNext").addEventListener("click", () => {
   renderCarousel();
 });
 
-// Close modal on outside backdrop click
 document.querySelectorAll(".modal-backdrop").forEach((m) => {
   m.addEventListener("click", (e) => {
     if (e.target === m) m.classList.remove("open");
