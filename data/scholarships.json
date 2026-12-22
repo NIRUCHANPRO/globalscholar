@@ -1,6 +1,37 @@
 {
   "approved": [
     {
+      "id": "sch_1797923324997_b68w9",
+      "title": "TDTU International Scholarship",
+      "country": "Vietnam",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "University",
+      "openDate": "2027-04-15",
+      "deadline": "2027-07-15",
+      "officialUrl": "https://admission.tdtu.edu.vn/en/undergraduate/Scholarships",
+      "imageUrl": "",
+      "stipend": "• 100% or 50-75% Tuition Fee Waiver + 100% Free Dormitory Accommodation (plus VND 3,500,000/month living allowance for select Graduate/Khanh",
+      "eligibility": "Open to all international students (including Indians). UG applicants need a High School Diploma with minimum GPA 5.0–6.5/10. Master's/PhD applicants need a Bachelor's/Master's degree with minimum GPA 3.00/4.00 (50% scholarship) or 3.50/4.00 (100% scholarship). English-taught programs require IELTS 5.0+ (UG) or 5.5+ (PG) or passing TDTU's English assessment.",
+      "description": "The Ton Duc Thang University (TDTU) International Scholarship in Ho Chi Minh City, Vietnam supports talented international students (including Indians) pursuing Bachelor's, Master's, or PhD degrees across English-taught and Vietnamese-taught programs. Depending on academic merit (GPA), the scholarship provides 50% to 100% tuition fee waivers along with 100% free on-campus dormitory accommodation, and select graduate scholars may also receive a monthly living stipend of VND 3,500,000. Applications and scanned documents are submitted directly via email to TDTU Admissions (admission.undergraduate@tdtu.edu.vn for UG or gradstudies@tdtu.edu.vn for PG).",
+      "documents": [
+        "Application Form",
+        "Valid Passport Copy",
+        "Academic Transcripts",
+        "High School Diploma or Degree Certificate",
+        "English Proficiency Certificate (IELTS 5.0-5.5+ or TDTU Test)",
+        "Health Check Certificate",
+        "Curriculum Vitae (CV)",
+        "Statement of Purpose (for PG/PhD)",
+        "Letter of Recommendation (for PG/PhD)",
+        "Recent 3x4 cm Photograph"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T07:08:45.014Z"
+    },
+    {
       "id": "sch_1797921886303_s98i4",
       "title": "KNB Scholarship (Kemitraan Negara Berkembang)",
       "country": "Indonesia",
