@@ -1,6 +1,35 @@
 {
   "approved": [
     {
+      "id": "sch_1797926836214_e2cas",
+      "title": "Innopolis University International Grant / Scholarship (Russia)",
+      "country": "Russia",
+      "degree": "Bachelor's",
+      "field": "Computer Science & AI",
+      "funding": "Fully Funded",
+      "type": "University",
+      "openDate": "2026-12-01",
+      "deadline": "2027-05-01",
+      "officialUrl": "https://innopolis.university",
+      "imageUrl": "",
+      "stipend": "Up to 100% Tuition Fee Waiver (valued at RUB 800,000/year) + Monthly Living Stipend (RUB 12,000–42,000/month depending on program & academic",
+      "eligibility": "Open to international students worldwide (including Indians) applying for full-time English-taught Bachelor's (4 years) or Master's (2 years) programs in Computer Science, AI, Data Science, Software Engineering, or Robotics at Innopolis University, Tatarstan (Russia). No prior Russian language knowledge or IELTS/TOEFL certificate is mandatory—applicants are evaluated through a two-stage online grant competition consisting of an English test, Computer Science & Mathematics profile tests, and online interviews with a Professor and HR specialist. 100% grant recipients must sign a post-graduation ",
+      "description": "The Innopolis University International Grant / Scholarship in Russia is a prestigious merit-based award for international students (including Indians) pursuing English-taught Bachelor's, Master's, or PhD degrees in Computer Science, Artificial Intelligence, Software Engineering, and Robotics. Top-performing candidates win a 100% tuition fee waiver along with a monthly living stipend of RUB 12,000 to 42,000 and subsidized campus housing (partial grants covering 20%–70% tuition are also awarded). Selection is based on online English, Math, and Coding tests plus technical/HR interviews, with applications open online from December to May.",
+      "documents": [
+        "Online Innopolis Profile Registration",
+        "Valid Passport Copy",
+        "Curriculum Vitae (CV) / Portfolio",
+        "Motivation Letter (in English)",
+        "High School / Bachelor's Academic Transcripts & Diploma",
+        "Project Description or IT/Robotics Achievements",
+        "Letters of Recommendation (Optional)",
+        "English Proficiency Proof (or Free Online University English Test)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T08:07:16.214Z"
+    },
+    {
       "id": "sch_1797926688527_uquv8",
       "title": "Government of Romania International Scholarship (ARICE / Ministry of Economy - 40 Grants)",
       "country": "Romania",
