@@ -8,6 +8,18 @@ const headers = {
   "Cache-Control": "no-store"
 };
 
+const DEFAULT_ADS = {
+  enabled: true,
+  bannerTop: "",
+  bannerTopSize: "728x90",
+  nativeMid: "",
+  bannerBottom: "",
+  bannerBottomSize: "300x250",
+  socialBar: "",
+  smartlinkUrl: "",
+  smartlinkTitle: "Explore Free Study Abroad Prep & Exam Resources"
+};
+
 function respond(statusCode, body) {
   return { statusCode, headers, body: JSON.stringify(body) };
 }
@@ -36,7 +48,7 @@ async function readDB() {
   });
 
   if (res.status === 404) {
-    return { sha: null, data: { approved: [], pending: [], subscribers: [] } };
+    return { sha: null, data: { approved: [], pending: [], subscribers: [], ads: { ...DEFAULT_ADS } } };
   }
   if (!res.ok) {
     const errText = await res.text();
@@ -52,7 +64,8 @@ async function readDB() {
     data: {
       approved: Array.isArray(parsed.approved) ? parsed.approved : [],
       pending: Array.isArray(parsed.pending) ? parsed.pending : [],
-      subscribers: Array.isArray(parsed.subscribers) ? parsed.subscribers : []
+      subscribers: Array.isArray(parsed.subscribers) ? parsed.subscribers : [],
+      ads: { ...DEFAULT_ADS, ...(parsed.ads || {}) }
     }
   };
 }
@@ -60,9 +73,10 @@ async function readDB() {
 async function writeDB(data, sha, commitMessage) {
   const { token, owner, repo, branch } = getGitHubConfig();
   const url = `https://api.github.com/repos/${owner}/${repo}/contents/${FILE_PATH}`;
-  const contentBase64 = Buffer.from(JSON.stringify(data, null, 2), "utf8").toString("base64");
+  const contentBase64 = Buffer.from(JSON.stringify(data, null, 2), "utf8").toString("utf8");
+  const encoded = Buffer.from(contentBase64, "utf8").toString("base64");
 
-  const payload = { message: commitMessage, content: contentBase64, branch };
+  const payload = { message: commitMessage, content: encoded, branch };
   if (sha) payload.sha = sha;
 
   const res = await fetch(url, {
@@ -116,17 +130,31 @@ function sanitizeScholarship(input, isApproved = false) {
   };
 }
 
+function sanitizeAds(input = {}) {
+  const cap = (v, max = 5000) => String(v || "").trim().slice(0, max);
+  return {
+    enabled: Boolean(input.enabled),
+    bannerTop: cap(input.bannerTop),
+    bannerTopSize: cap(input.bannerTopSize, 20) || "728x90",
+    nativeMid: cap(input.nativeMid),
+    bannerBottom: cap(input.bannerBottom),
+    bannerBottomSize: cap(input.bannerBottomSize, 20) || "300x250",
+    socialBar: cap(input.socialBar),
+    smartlinkUrl: cap(input.smartlinkUrl, 500),
+    smartlinkTitle: cap(input.smartlinkTitle, 140) || DEFAULT_ADS.smartlinkTitle
+  };
+}
+
 function verifyAdmin(password) {
   const expected = process.env.ADMIN_PASSWORD;
-  if (!expected) throw new Error("ADMIN_PASSWORD not set in Netlify environment variables.");
+  if (!expected) throw new Error("ADMIN_PASSWORD is not configured in Netlify environment variables.");
   return String(password || "") === String(expected);
 }
 
 // ==================== PER-MODEL AI DISCOVERY & EXECUTION ====================
 
-function extractJSON(raw) {
+function extractJSON(raw, requiredKey) {
   if (!raw || typeof raw !== "string") throw new Error("Empty AI response");
-  // Strip <think>...</think> blocks from reasoning models + markdown code fences
   const cleaned = raw
     .replace(/<think>[\s\S]*?<\/think>/gi, "")
     .replace(/```json/gi, "")
@@ -140,8 +168,8 @@ function extractJSON(raw) {
   }
 
   const parsed = JSON.parse(cleaned.slice(start, end + 1));
-  if (!Array.isArray(parsed.milestones) || parsed.milestones.length === 0) {
-    throw new Error("AI response missing milestones");
+  if (requiredKey && !parsed[requiredKey]) {
+    throw new Error(`AI response missing required field: ${requiredKey}`);
   }
   return parsed;
 }
@@ -161,7 +189,7 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 8200) {
   }
 }
 
-function buildAIPrompt(profile, targets) {
+function buildRoadmapPrompt(profile, targets) {
   const today = new Date().toISOString().split("T")[0];
   return `You are an expert foreign scholarship advisor. Build a personalized, practical, date-wise scholarship roadmap for this student.
 Today: ${today}
@@ -187,6 +215,27 @@ Instructions:
       "details": "2 concise sentences on exact documents/actions to complete."
     }
   ]
+}`;
+}
+
+function buildSopPrompt(sopData) {
+  return `You are an elite international scholarship admissions committee reviewer.
+Evaluate this student's Statement of Purpose / Study Plan for the target scholarship and return strict JSON ONLY.
+
+Target Scholarship / Country: ${sopData.target || "International Fully Funded Scholarship"}
+Target Degree & Field: ${sopData.degreeField || "Undergraduate / Graduate"}
+Draft Text:
+"""
+${String(sopData.draft || "").slice(0, 4500)}
+"""
+
+Return ONLY raw valid JSON (no markdown, no text outside JSON):
+{
+  "score": 82,
+  "verdict": "Short 1-sentence overall verdict",
+  "strengths": ["specific strength 1", "specific strength 2", "specific strength 3"],
+  "improvements": ["specific weakness & exact fix 1", "specific weakness & exact fix 2", "specific weakness & exact fix 3", "specific weakness & exact fix 4"],
+  "rewrittenOpening": "A stronger, compelling 3-4 sentence opening hook tailored to this student's draft and target scholarship."
 }`;
 }
 
@@ -222,13 +271,12 @@ async function discoverAllCandidates() {
   const openRouterKey = (process.env.OPENROUTER_API_KEY || "").trim();
 
   if (!geminiKey && !groqKey && !openRouterKey) {
-    throw new Error("Koi bhi AI API key set nahi hai! Netlify Environment Variables mein GEMINI_API_KEY ya GROQ_API_KEY daalo.");
+    throw new Error("No AI API key configured. Please add GEMINI_API_KEY or GROQ_API_KEY in Netlify Environment Variables.");
   }
 
   const notes = [];
   const tasks = [];
 
-  // 1. Discover Gemini live models
   if (geminiKey) {
     tasks.push(
       (async () => {
@@ -256,7 +304,7 @@ async function discoverAllCandidates() {
             .map((x) => x.id);
 
           const unique = [...new Set(list)].slice(0, 7);
-          if (!unique.length) notes.push("Gemini key active hai par koi compatible text model list nahi hua.");
+          if (!unique.length) notes.push("Gemini API key is active, but no compatible text generation models were returned.");
           return unique.map((model) => ({ provider: "gemini", model }));
         } catch (err) {
           notes.push(`Gemini discovery error: ${err.message}`);
@@ -266,7 +314,6 @@ async function discoverAllCandidates() {
     );
   }
 
-  // 2. Discover Groq live models
   if (groqKey) {
     tasks.push(
       (async () => {
@@ -300,7 +347,6 @@ async function discoverAllCandidates() {
     );
   }
 
-  // 3. OpenRouter Free Backup
   if (openRouterKey) {
     tasks.push(
       Promise.resolve([
@@ -311,13 +357,10 @@ async function discoverAllCandidates() {
   }
 
   const results = await Promise.all(tasks);
-  const candidates = results.flat();
-  return { candidates, notes };
+  return { candidates: results.flat(), notes };
 }
 
-async function runSingleAIModel(provider, model, profile, targets) {
-  const prompt = buildAIPrompt(profile, targets);
-
+async function runPromptOnModel(provider, model, prompt, requiredKey) {
   if (provider === "gemini") {
     const apiKey = (process.env.GEMINI_API_KEY || "").trim();
     if (!apiKey) throw new Error("GEMINI_API_KEY missing");
@@ -345,7 +388,7 @@ async function runSingleAIModel(provider, model, profile, targets) {
     }
     const json = await res.json();
     const text = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    const parsed = extractJSON(text);
+    const parsed = extractJSON(text, requiredKey);
     parsed.engine = `Gemini AI (${cleanId})`;
     return parsed;
   }
@@ -371,10 +414,7 @@ async function runSingleAIModel(provider, model, profile, targets) {
       "https://api.groq.com/openai/v1/chat/completions",
       {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${apiKey}`
-        },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
         body: JSON.stringify(payload)
       },
       8200
@@ -386,7 +426,7 @@ async function runSingleAIModel(provider, model, profile, targets) {
     }
     const json = await res.json();
     const text = json?.choices?.[0]?.message?.content || "";
-    const parsed = extractJSON(text);
+    const parsed = extractJSON(text, requiredKey);
     parsed.engine = `Groq AI (${model})`;
     return parsed;
   }
@@ -423,7 +463,7 @@ async function runSingleAIModel(provider, model, profile, targets) {
     }
     const json = await res.json();
     const text = json?.choices?.[0]?.message?.content || "";
-    const parsed = extractJSON(text);
+    const parsed = extractJSON(text, requiredKey);
     parsed.engine = `OpenRouter AI (${model})`;
     return parsed;
   }
@@ -441,7 +481,7 @@ exports.handler = async (event) => {
   try {
     if (event.httpMethod === "GET") {
       const { data } = await readDB();
-      return respond(200, { ok: true, approved: data.approved });
+      return respond(200, { ok: true, approved: data.approved, ads: data.ads });
     }
 
     if (event.httpMethod !== "POST") {
@@ -458,7 +498,7 @@ exports.handler = async (event) => {
       }
       const { data, sha } = await readDB();
       data.pending.unshift(item);
-      await writeDB(data, sha, `Appeal submitted: ${item.title}`);
+      await writeDB(data, sha, `Submission received: ${item.title}`);
       return respond(200, { ok: true, message: "Submitted for admin review!", id: item.id });
     }
 
@@ -475,26 +515,29 @@ exports.handler = async (event) => {
       return respond(200, { ok: true, message: "Subscribed successfully!" });
     }
 
-    // Step 1 of AI Roadmap: Get ranked live models list (super fast)
     if (action === "ai_models") {
       const { candidates, notes } = await discoverAllCandidates();
       return respond(200, { ok: true, candidates, notes });
     }
 
-    // Step 2 of AI Roadmap: Run ONE specific model inside its own fresh 10s Netlify window
     if (action === "generate_roadmap_model") {
-      const roadmap = await runSingleAIModel(
-        body.provider,
-        body.model,
-        body.profile || {},
-        body.scholarships || []
-      );
+      const prompt = buildRoadmapPrompt(body.profile || {}, body.scholarships || []);
+      const roadmap = await runPromptOnModel(body.provider, body.model, prompt, "milestones");
       return respond(200, { ok: true, roadmap });
+    }
+
+    if (action === "review_sop_model") {
+      if (!body.sop?.draft || String(body.sop.draft).trim().length < 50) {
+        return respond(400, { ok: false, error: "Please paste at least 50 characters of your SOP draft." });
+      }
+      const prompt = buildSopPrompt(body.sop);
+      const review = await runPromptOnModel(body.provider, body.model, prompt, "score");
+      return respond(200, { ok: true, review });
     }
 
     if (action && action.startsWith("admin_")) {
       if (!verifyAdmin(body.password)) {
-        return respond(401, { ok: false, error: "Wrong Admin Password!" });
+        return respond(401, { ok: false, error: "Incorrect Admin Password." });
       }
 
       const { data, sha } = await readDB();
@@ -504,6 +547,7 @@ exports.handler = async (event) => {
           ok: true,
           approved: data.approved,
           pending: data.pending,
+          ads: data.ads,
           subscribersCount: data.subscribers.length
         });
       }
@@ -521,7 +565,7 @@ exports.handler = async (event) => {
 
       if (action === "admin_reject") {
         data.pending = data.pending.filter((s) => s.id !== body.id);
-        await writeDB(data, sha, `Admin rejected appeal ${body.id}`);
+        await writeDB(data, sha, `Admin rejected submission ${body.id}`);
         return respond(200, { ok: true, approved: data.approved, pending: data.pending });
       }
 
@@ -544,6 +588,12 @@ exports.handler = async (event) => {
         data.approved = data.approved.filter((s) => s.id !== body.id);
         await writeDB(data, sha, `Admin deleted scholarship ${body.id}`);
         return respond(200, { ok: true, approved: data.approved, pending: data.pending });
+      }
+
+      if (action === "admin_save_ads") {
+        data.ads = sanitizeAds(body.ads || {});
+        await writeDB(data, sha, "Admin updated Adsterra ad slots");
+        return respond(200, { ok: true, ads: data.ads });
       }
     }
 
