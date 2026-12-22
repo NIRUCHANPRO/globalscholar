@@ -337,11 +337,30 @@ function renderRoadmapCheckboxes() {
     .join("");
 }
 
+async function safePostJSON(payload) {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const text = await res.text();
+  let data = {};
+  try {
+    data = JSON.parse(text);
+  } catch {
+    data = { error: text.slice(0, 180) || `HTTP ${res.status}` };
+  }
+  if (!res.ok || !data.ok) {
+    throw new Error(data.error || data.errorMessage || `HTTP ${res.status}`);
+  }
+  return data;
+}
+
 $("roadmapForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = $("generateRoadmapBtn");
   btn.disabled = true;
-  btn.textContent = "⏳ Building Your AI Roadmap...";
+  btn.textContent = "🔎 Finding Active AI Models...";
 
   const selectedIds = [...document.querySelectorAll('input[name="targetSch"]:checked')].map((el) => el.value);
   const selectedScholarships = state.scholarships.filter((s) => selectedIds.includes(s.id));
@@ -357,36 +376,69 @@ $("roadmapForm").addEventListener("submit", async (e) => {
     customTargets: $("rmCustomTargets").value.trim()
   };
 
+  $("roadmapOutput").innerHTML = `
+    <div class="empty-roadmap">
+      <div class="empty-icon">🤖</div>
+      <h3>Connecting to AI Engine...</h3>
+      <p id="aiProgressText" class="muted mt-10">Checking active Gemini / Groq models...</p>
+    </div>`;
+
   try {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        action: "generate_roadmap",
-        profile,
-        scholarships: selectedScholarships
-      })
-    });
-    const data = await res.json();
-    if (!res.ok || !data.ok) throw new Error(data.error || "Roadmap generation failed");
-    state.lastRoadmap = data.roadmap;
-    renderRoadmapOutput(data.roadmap);
-    showToast("✨ Personalized Roadmap Ready!");
+    // 1. Fetch active models list
+    const discovery = await safePostJSON({ action: "ai_models" });
+    const candidates = discovery.candidates || [];
+    if (!candidates.length) {
+      throw new Error((discovery.notes || []).join(" | ") || "Koi bhi active AI model nahi mila.");
+    }
+
+    const attemptLogs = [];
+    let generatedRoadmap = null;
+
+    // 2. Try each model one-by-one in its own fresh Netlify timeout window
+    for (let i = 0; i < candidates.length; i++) {
+      const c = candidates[i];
+      const statusMsg = `Trying AI Model ${i + 1}/${candidates.length}: ${c.provider.toUpperCase()} — ${c.model}...`;
+      btn.textContent = `⏳ AI (${i + 1}/${candidates.length})...`;
+      const progressEl = $("aiProgressText");
+      if (progressEl) progressEl.textContent = statusMsg;
+
+      try {
+        const result = await safePostJSON({
+          action: "generate_roadmap_model",
+          provider: c.provider,
+          model: c.model,
+          profile,
+          scholarships: selectedScholarships
+        });
+        generatedRoadmap = result.roadmap;
+        break;
+      } catch (modelErr) {
+        attemptLogs.push(`${c.provider}[${c.model}]: ${modelErr.message}`);
+      }
+    }
+
+    if (!generatedRoadmap) {
+      throw new Error(`Saare ${candidates.length} models try kiye par fail rahe:\n` + attemptLogs.join(" | "));
+    }
+
+    state.lastRoadmap = generatedRoadmap;
+    renderRoadmapOutput(generatedRoadmap);
+    showToast(`✨ Roadmap ready via ${generatedRoadmap.engine}!`);
   } catch (err) {
     $("roadmapOutput").innerHTML = `
       <div class="empty-roadmap">
         <div class="empty-icon">⚠️</div>
         <h3>AI Roadmap Generate Nahi Ho Paya</h3>
-        <p class="err-text mt-10">${escapeHtml(err.message)}</p>
-        <p class="muted small-text mt-10">Netlify Environment Variables mein <strong>GEMINI_API_KEY</strong> ya <strong>GROQ_API_KEY</strong> verify karo aur retry dabao.</p>
+        <p class="err-text mt-10" style="word-break:break-word;">${escapeHtml(err.message)}</p>
+        <p class="muted small-text mt-10">Tip: Google AI Studio se standard <strong>AIza...</strong> key (<code>GEMINI_API_KEY</code>) aur Groq se <strong>gsk_...</strong> key (<code>GROQ_API_KEY</code>) Netlify Env mein rakho.</p>
       </div>`;
-    showToast("❌ AI Error: " + err.message);
+    showToast("❌ AI Error");
   } finally {
-
     btn.disabled = false;
     btn.textContent = "✨ Generate Personalized AI Roadmap";
   }
 });
+
 
 function renderRoadmapOutput(rm) {
   const milestonesHtml = (rm.milestones || [])
