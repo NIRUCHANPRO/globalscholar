@@ -122,7 +122,7 @@ function verifyAdmin(password) {
   return String(password || "") === String(expected);
 }
 
-// ==================== MULTI-MODEL AI ROADMAP ENGINE ====================
+// ==================== AUTO-DISCOVERY MULTI-MODEL AI ENGINE ====================
 
 function extractJSON(raw) {
   if (!raw || typeof raw !== "string") throw new Error("Empty AI response");
@@ -139,7 +139,7 @@ function extractJSON(raw) {
   return parsed;
 }
 
-async function fetchWithTimeout(url, options, timeoutMs = 8000) {
+async function fetchWithTimeout(url, options = {}, timeoutMs = 8500) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -164,8 +164,8 @@ ${JSON.stringify(targets, null, 2)}
 
 Rules:
 1. If directory scholarships are empty, use the student's "customTargets" or "targetCountries" + "targetDegree" to plan for the real top matching foreign scholarships (e.g., MEXT, GKS, Stipendium Hungaricum, DAAD, Italy DSU, CSC, Erasmus, etc.) with realistic upcoming YYYY-MM-DD dates after ${today}.
-2. Create 6 to 10 chronological milestones sorted by date (YYYY-MM-DD), covering: Profile/Exam prep, School/College documents (Bonafide, MOI, Transcripts, Apostille/Notarization), SOP & LOR drafting, Application Opening Day action, Pre-submission audit, Final Deadline, and Interview/Written test prep.
-3. Make "strategyTips" hyper-specific (4-5 killer insider tips tailored to their score, field, and target countries).
+2. Create 6 to 9 chronological milestones sorted by date (YYYY-MM-DD), covering: Profile/Exam prep, School/College documents (Bonafide, MOI, Transcripts, Apostille/Notarization), SOP & LOR drafting, Application Opening Day action, Pre-submission audit, Final Deadline, and Interview/Written test prep.
+3. Make "strategyTips" hyper-specific (4-5 insider tips tailored to their score, field, and target countries).
 4. Make "documentsChecklist" comprehensive (8-12 exact documents needed across their target scholarships).
 5. Return ONLY raw valid JSON (no markdown, no explanation outside JSON) matching this exact schema:
 {
@@ -185,17 +185,74 @@ Rules:
 }`;
 }
 
+function scoreGeminiModel(id) {
+  const lower = id.toLowerCase();
+  // Skip non-text / specialized models
+  if (/embed|imagen|veo|tts|audio|image|robotics|computer-use|deep-research|lyria|aqa|vision|dialog|transcribe|bisheng/i.test(lower)) {
+    return -1;
+  }
+  if (!/^(gemini|gemma)/.test(lower)) return -1;
+
+  // Gemma models as lower-priority fallback
+  if (lower.startsWith("gemma")) {
+    const gm = lower.match(/gemma-(\d+)/);
+    return 40 + (gm ? parseInt(gm[1], 10) : 0);
+  }
+
+  // Extract Gemini version (e.g., 3.5, 3.1, 3, 2.5)
+  const vm = lower.match(/gemini-(\d+(?:\.\d+)?)/);
+  let score = vm ? parseFloat(vm[1]) * 100 : 260;
+
+  if (lower === "gemini-flash-latest") score = 360;
+  if (lower === "gemini-flash-lite-latest") score = 350;
+  if (lower === "gemini-pro-latest") score = 330;
+
+  if (lower.includes("flash") && !lower.includes("lite")) score += 50;
+  else if (lower.includes("lite")) score += 40;
+  else if (lower.includes("pro")) score += 20;
+
+  if (lower.includes("thinking")) score -= 15;
+  return score;
+}
+
+async function discoverGeminiModels(apiKey) {
+  const res = await fetchWithTimeout(
+    `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}&pageSize=100`,
+    { method: "GET" },
+    4000
+  );
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`ListModels HTTP ${res.status}: ${errText.slice(0, 120)}`);
+  }
+  const data = await res.json();
+  const candidates = (data.models || [])
+    .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+    .map((m) => m.name.replace(/^models\//, ""))
+    .map((id) => ({ id, score: scoreGeminiModel(id) }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map((x) => x.id);
+
+  // Deduplicate and take top 8 active models
+  return [...new Set(candidates)].slice(0, 8);
+}
+
 async function callGeminiModel(model, apiKey, prompt) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+  const cleanId = model.replace(/^models\//, "");
+  const isGemma = cleanId.toLowerCase().startsWith("gemma");
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${cleanId}:generateContent?key=${apiKey}`;
+
+  const generationConfig = isGemma
+    ? { temperature: 0.55 }
+    : { temperature: 0.55, responseMimeType: "application/json" };
+
   const res = await fetchWithTimeout(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.55,
-        responseMimeType: "application/json"
-      }
+      generationConfig
     })
   });
 
@@ -207,8 +264,31 @@ async function callGeminiModel(model, apiKey, prompt) {
   const json = await res.json();
   const text = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
   const parsed = extractJSON(text);
-  parsed.engine = `Gemini AI (${model})`;
+  parsed.engine = `Gemini AI (${cleanId})`;
   return parsed;
+}
+
+async function discoverGroqModels(apiKey) {
+  const defaults = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
+  try {
+    const res = await fetchWithTimeout(
+      "https://api.groq.com/openai/v1/models",
+      { headers: { Authorization: `Bearer ${apiKey}` } },
+      3500
+    );
+    if (!res.ok) return defaults;
+    const data = await res.json();
+    const list = (data.data || [])
+      .map((m) => m.id)
+      .filter((id) => !/whisper|guard|tts|playai|orpheus|compound/i.test(id));
+    const ordered = [
+      ...defaults.filter((d) => list.includes(d)),
+      ...list.filter((id) => /llama|qwen|gpt-oss|deepseek|mixtral/i.test(id) && !defaults.includes(id))
+    ];
+    return ordered.length ? ordered.slice(0, 5) : defaults;
+  } catch {
+    return defaults;
+  }
 }
 
 async function callGroqModel(model, apiKey, prompt) {
@@ -286,14 +366,16 @@ async function generateAIRoadmap(profile, targets) {
   const prompt = buildAIPrompt(profile, targets);
   const attempts = [];
 
-  // 1. Try Gemini Models (Priority 1)
+  // 1. Auto-discover & try live Gemini models (Priority 1)
   if (geminiKey) {
-    const geminiModels = [
-      "gemini-2.5-flash",
-      "gemini-2.5-flash-lite",
-      "gemini-2.0-flash",
-      "gemini-1.5-flash"
-    ];
+    let geminiModels = [];
+    try {
+      geminiModels = await discoverGeminiModels(geminiKey);
+    } catch (err) {
+      attempts.push(`Gemini[ListModels]: ${err.message}`);
+      geminiModels = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-pro-latest"];
+    }
+
     for (const model of geminiModels) {
       try {
         return await callGeminiModel(model, geminiKey, prompt);
@@ -303,12 +385,9 @@ async function generateAIRoadmap(profile, targets) {
     }
   }
 
-  // 2. Try Groq Models (Ultra-Fast Backup)
+  // 2. Auto-discover & try Groq models (Fast Backup)
   if (groqKey) {
-    const groqModels = [
-      "llama-3.3-70b-versatile",
-      "llama-3.1-8b-instant"
-    ];
+    const groqModels = await discoverGroqModels(groqKey);
     for (const model of groqModels) {
       try {
         return await callGroqModel(model, groqKey, prompt);
@@ -318,12 +397,9 @@ async function generateAIRoadmap(profile, targets) {
     }
   }
 
-  // 3. Try OpenRouter Free Models (Extra Backup)
+  // 3. OpenRouter Free Backup
   if (openRouterKey) {
-    const orModels = [
-      "google/gemini-2.0-flash-exp:free",
-      "meta-llama/llama-3.3-70b-instruct:free"
-    ];
+    const orModels = ["openrouter/free", "meta-llama/llama-3.3-70b-instruct:free"];
     for (const model of orModels) {
       try {
         return await callOpenRouterModel(model, openRouterKey, prompt);
