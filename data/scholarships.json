@@ -1,6 +1,34 @@
 {
   "approved": [
     {
+      "id": "sch_1797924393991_sne0z",
+      "title": "Romanian Government Scholarship (Ministry of Foreign Affairs)",
+      "country": "Romania",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2027-02-16",
+      "deadline": "2027-03-31",
+      "officialUrl": "https://scholarships.studyinromania.gov.ro/",
+      "imageUrl": "",
+      "stipend": "100% Tuition & Registration Fee Waiver + Subsidized University Dormitory Accommodation + Monthly Living Stipend (approx. €65/month for UG, €",
+      "eligibility": "Open to citizens from all non-EU countries (including India) pursuing Bachelor's, Master's, or PhD degrees in accredited Romanian public universities across all disciplines except Medicine, Dentistry, and Pharmacy. Applicants must have good academic results with a minimum average score of 7/10 (70% or equivalent \"Good\" grade) in their last completed degree. Bachelor's and Master's programs are taught in Romanian (a 1-year preparatory language year is funded prior to degree studies), while PhD programs may be taught in Romanian or English/foreign languages. No IELTS/TOEFL is required.",
+      "description": "The Romanian Government Scholarship, awarded by the Ministry of Foreign Affairs (MFA) and the Ministry of Education, is a prestigious fully funded European scholarship for non-EU international students (including Indians) pursuing Bachelor's, Master's, or PhD degrees in Romania. The award covers 100% tuition fees, subsidized on-campus dormitory accommodation, a monthly stipend, medical assistance, and a 1-year Romanian language preparatory course (for UG/PG students). All applications and apostilled documents must be submitted strictly online through the official Study in Romania portal between February and March.",
+      "documents": [
+        "Online Application Form",
+        "Apostilled Academic Diplomas & Graduation Certificates",
+        "Apostilled Academic Transcripts",
+        "Birth Certificate (with Authorized Translation)",
+        "Copy of Valid Passport (First 3 Pages)",
+        "Curriculum Vitae (CV in English/French/Romanian)",
+        "Letter of Intent & Research Project + Doctoral Tutor Written Agreement (for PhD applicants only)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T07:26:33.991Z"
+    },
+    {
       "id": "sch_1797924230923_yw0ci",
       "title": "Brunei Darussalam Government Scholarship (BDGS)",
       "country": "Brunei",
