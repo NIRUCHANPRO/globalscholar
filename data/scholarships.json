@@ -1,6 +1,36 @@
 {
   "approved": [
     {
+      "id": "sch_1797924017993_wtv5f",
+      "title": "Kyoto iUP Scholarship (Kyoto University)",
+      "country": "Japan",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "University",
+      "openDate": "2027-11-02",
+      "deadline": "2027-12-03",
+      "officialUrl": "https://www.iup.kyoto-u.ac.jp/apply/",
+      "imageUrl": "",
+      "stipend": "100% Admission Fee Waiver + Full or Partial Tuition Waiver (4.5 years) + Up to JPY 120,000/month stipend during 6-month prep course + Merit ",
+      "eligibility": "Open to non-Japanese citizens completing 12 years of schooling outside Japan. No prior Japanese language knowledge is needed. Applicants submit SAT/ACT/EJU and English scores, followed by an online interview. Only 40 students are selected each year.",
+      "description": "The Kyoto iUP Scholarship at Kyoto University in Japan supports international students through a 4.5-year English-taught program starting with a 6-month Japanese preparatory course. All 40 selected students receive full admission fee waivers, full or partial tuition waivers, and up to JPY 120,000 monthly during prep studies, plus university housing for the first year. No Japanese fluency is required to apply.",
+      "documents": [
+        "Online Application Form",
+        "High School Transcripts & Graduation Proof",
+        "Standardized Test Scores (SAT",
+        "ACT",
+        "or EJU)",
+        "English Proficiency Proof (TOEFL/IELTS)",
+        "Essays",
+        "Teacher Evaluation Letter",
+        "Valid Passport Copy"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T07:20:17.993Z"
+    },
+    {
       "id": "sch_1797923819632_ub433",
       "title": "Global Korea Scholarship (GKS - Korean Government Scholarship)",
       "country": "South Korea",
