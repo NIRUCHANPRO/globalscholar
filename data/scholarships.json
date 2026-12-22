@@ -1,6 +1,34 @@
 {
   "approved": [
     {
+      "id": "sch_1797926460044_x0c0f",
+      "title": "Vistula University Merit Scholarship (Warsaw, Poland)",
+      "country": "Poland",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Tuition Waiver",
+      "type": "Merit-Based",
+      "openDate": "2027-01-15",
+      "deadline": "2027-08-15",
+      "officialUrl": "https://vistula.edu.pl/en/candidate/how-to-reduce-tuition-fees",
+      "imageUrl": "",
+      "stipend": "Up to 100% First-Year Tuition Fee Waiver (100%, 50%, or partial discount valued at €2,700–€7,100/year; renewable for subsequent years with t",
+      "eligibility": "Open to non-Polish citizens (including Indians) applying for full-time English-taught Bachelor's or Master's programmes at Vistula University or Vistula School of Hospitality in Warsaw. Applicants must meet all three strict criteria: (1) minimum 90% overall academic GPA (or IB 30+ points / A-Levels grade C+), (2) C1-level English proficiency (IELTS 7.0 or TOEFL 100+), and (3) proven extracurricular, leadership, or community achievements. 50 scholarships are awarded annually to students willing to act as university ambassadors.",
+      "description": "The Vistula University Merit Scholarship in Warsaw, Poland awards up to 50 competitive tuition fee waivers (covering up to 100% of first-year tuition) to outstanding non-Polish international students (including Indians) enrolling in English-taught Bachelor's or Master's degrees. Selection is based on exceptional academic results (minimum 90% GPA), C1-level English proficiency (IELTS 7.0+), strong extracurricular achievements, a motivation letter, and a short self-introduction video. Living expenses, accommodation, and travel are self-funded, and the scholarship may be extended beyond the first year based on academic and ambassador performance.",
+      "documents": [
+        "Online Vistula Application Form (€25 Registration Fee)",
+        "Valid Passport Copy",
+        "High School / Bachelor's Diploma & Transcripts (with minimum 90% GPA)",
+        "English Language Certificate (IELTS 7.0 / TOEFL iBT 100+ / C1 Level)",
+        "Motivation Letter",
+        "Short Introduction & Achievement Video",
+        "Proof of Extracurricular / Volunteering Achievements"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T08:01:00.044Z"
+    },
+    {
       "id": "sch_1797926203215_6how6",
       "title": "University of Macau International Student Scholarship - Bachelor's",
       "country": "Macau",
