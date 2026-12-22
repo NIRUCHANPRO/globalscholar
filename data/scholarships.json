@@ -1,6 +1,34 @@
 {
   "approved": [
     {
+      "id": "sch_1797926203215_6how6",
+      "title": "University of Macau International Student Scholarship - Bachelor's",
+      "country": "Macau",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "University",
+      "openDate": "2027-02-03",
+      "deadline": "2027-04-09",
+      "officialUrl": "https://gao.um.edu.mo/international-admission/scholarship-assistantship-academic-prizes/admission-scholarship/",
+      "imageUrl": "",
+      "stipend": "Full Package: 100% Tuition Fee Waiver + 100% Residential College Accommodation Waiver (shared room for ~10 months/year) | Half Package: 50% ",
+      "eligibility": "Open to international students holding a valid foreign passport who studied outside Mainland China, Macau, Hong Kong, and Taiwan (including Indians). Applicants must apply for full-time Bachelor's degrees via direct international admission (Joint Admission Exam entrants are excluded) and maintain a 3.30+ GPA annually for renewal. No separate scholarship form is needed.",
+      "description": "The University of Macau (UM) International Student Scholarship for Bachelor's students supports high-achieving non-Chinese applicants (including Indians) pursuing full-time undergraduate degrees in Macau SAR. Selected scholars receive either a 100% or 50% waiver on both tuition fees and shared Residential College accommodation for the standard 4-year study period, subject to annual GPA review. No separate scholarship application is required—candidates are automatically evaluated when submitting their online admission application.",
+      "documents": [
+        "Online UM Admission Form",
+        "Valid Foreign Passport Copy",
+        "High School Transcripts & Graduation Certificate",
+        "English Proficiency Proof (IELTS / TOEFL)",
+        "Personal Statement",
+        "Recommendation Letter",
+        "Portfolio (for Design/Architecture)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T07:56:43.216Z"
+    },
+    {
       "id": "sch_1797925835351_ztct9",
       "title": "Aalto University Excellence Scholarship - Bachelor's (Full Tuition Waiver)",
       "country": "Finland",
