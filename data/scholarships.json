@@ -1,6 +1,35 @@
 {
   "approved": [
     {
+      "id": "sch_1797924230923_yw0ci",
+      "title": "Brunei Darussalam Government Scholarship (BDGS)",
+      "country": "Brunei",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2026-12-10",
+      "deadline": "2027-02-15",
+      "officialUrl": "https://apps.katalyst.gov.bn/mfa/BDGS-V3/loginApplicant",
+      "imageUrl": "",
+      "stipend": "100% Tuition Fee Waiver + Monthly Personal Allowance (BND 500/month) + Monthly Meal Allowance (BND 150/month) + Annual Book Allowance (BND 6",
+      "eligibility": "Open to international students (including Indians) applying to study in Brunei Darussalam for the first time (Brunei Permanent Residents are ineligible). Age limit as of 1 July 2027: maximum 25 years for Diploma/Bachelor's and maximum 35 years for Master's programmes. Applicants must meet English proficiency requirements (IELTS 6.0, TOEFL 550, or GCE O-Level Credit 6) and also submit a separate admission application to their chosen Bruneian university (UBD, UTB, UNISSA, KUPU SB, or Politeknik Brunei).",
+      "description": "The Brunei Darussalam Government Scholarship (BDGS), offered by the Ministry of Foreign Affairs of Brunei Darussalam for the 2027/2028 academic session, is a prestigious fully funded award for international students (including Indians) pursuing Diploma, Undergraduate (Bachelor's), or Postgraduate Master's degrees at top Bruneian institutions (UBD, UTB, UNISSA, KUPU SB, and Politeknik Brunei). The scholarship covers 100% tuition fees, round-trip airfare, free on-campus accommodation, medical insurance, BND 500 monthly personal allowance, BND 150 monthly meal allowance, and BND 600 annual book allowance. Applications are submitted online via the MFA BDGS portal alongside a separate university admission application.",
+      "documents": [
+        "Online Application Form",
+        "Certified True Copy of Valid Passport & Birth Certificate",
+        "Certified Academic Certificates & Transcripts",
+        "English Language Proficiency Certificate (IELTS 6.0 / TOEFL 550 / IGCSE C)",
+        "Letters of Recommendation from Referees",
+        "Security Clearance Statement / Police Clearance Certificate",
+        "Research Proposal (for Research Master's only)",
+        "Recent Passport Size Photograph"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T07:23:50.923Z"
+    },
+    {
       "id": "sch_1797924017993_wtv5f",
       "title": "Kyoto iUP Scholarship (Kyoto University)",
       "country": "Japan",
