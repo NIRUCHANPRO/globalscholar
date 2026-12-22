@@ -1,6 +1,37 @@
 {
   "approved": [
     {
+      "id": "sch_1797924600199_7fp7i",
+      "title": "Kazakhstan Government Scholarship (Study in Kazakhstan)",
+      "country": "Kazakhstan",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2027-03-30",
+      "deadline": "2027-05-31",
+      "officialUrl": "https://studyin.kz/",
+      "imageUrl": "",
+      "stipend": "100% Tuition Fee Waiver + Monthly Living Stipend (KZT 54,000/month for Bachelor's, KZT 84,000/month for Medicine/MBBS, KZT 119,000/month for",
+      "eligibility": "Open to all foreign citizens (including Indians) applying for full-time Bachelor's (490 slots), Master's (50 slots), or PhD (10 slots) programs at Kazakhstani universities for the first time. Bachelor's applicants must have completed secondary school with at least a \"Good\" average grade (minimum ~2.3 GPA); Master's and PhD applicants require a minimum GPA of 3.0/4.0. Programs are offered in English, Russian, or Kazakh. IELTS/TOEFL is not mandatory for Bachelor's, while Master's/PhD applicants need IELTS 5.5 / TOEFL iBT 46 (unless previous education was in English).",
+      "description": "The Kazakhstan Government Scholarship, offered by the Ministry of Science and Higher Education of the Republic of Kazakhstan and administered via the Study in Kazakhstan portal, awards 550 fully funded scholarships annually to international students (including Indians) for Bachelor's, Master's, and PhD degrees across 36+ Kazakh universities. The grant covers 100% tuition fees and provides a monthly living stipend ranging from KZT 54,000 (UG) to KZT 262,000 (PhD), including MBBS/General Medicine programs. There is no application fee, and applications are submitted online between March and May.",
+      "documents": [
+        "Online Application Form",
+        "Valid Passport Copy",
+        "Notarized Academic Diplomas & Transcripts (translated into English/Russian/Kazakh)",
+        "Motivational Essay",
+        "1-2 Letters of Recommendation",
+        "Official Medical Certificate (including HIV/AIDS Negative Report)",
+        "English Proficiency Certificate (IELTS 5.5 / TOEFL iBT 46 for PG/PhD",
+        "or Medium of Instruction Certificate)",
+        "University Invitation Letter (Optional)",
+        "Dissertation Research Justification (for PhD only)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T07:30:00.199Z"
+    },
+    {
       "id": "sch_1797924393991_sne0z",
       "title": "Romanian Government Scholarship (Ministry of Foreign Affairs)",
       "country": "Romania",
