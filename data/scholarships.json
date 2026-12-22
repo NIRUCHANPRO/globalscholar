@@ -1,6 +1,34 @@
 {
   "approved": [
     {
+      "id": "sch_1797928121916_4yn7s",
+      "title": "KBTU International Merit Grant (Kazakh-British Technical University)",
+      "country": "Kazakhstan",
+      "degree": "Bachelor's",
+      "field": "STEM / Engineering",
+      "funding": "Tuition Waiver",
+      "type": "Merit-Based",
+      "openDate": "2027-03-01",
+      "deadline": "2027-05-01",
+      "officialUrl": "https://kbtu.edu.kz/en/internationalization/international-admissions-internationalization",
+      "imageUrl": "",
+      "stipend": "100% or 50% Tuition Fee Waiver for Entire Degree (accommodation, meals, visa, and travel expenses are self-funded)",
+      "eligibility": "Open to international applicants from India, Pakistan, Indonesia, Turkey, Mongolia, Georgia, Ukraine, and CIS countries applying for full-time English-taught Bachelor's or Master's programs at Kazakh-British Technical University (Almaty). Applicants must submit strong academic transcripts, a 600-word English motivation letter, and English proficiency proof (IELTS, TOEFL, Duolingo, or KBTU's internal KELET test), followed by an online admission interview in May.",
+      "description": "• The KBTU International Merit Grant at Kazakh-British Technical University (Almaty, Kazakhstan) awards competitive 100% and 50% tuition fee waivers to talented international students from India and select partner countries pursuing English-taught Bachelor's or Master's degrees in Information Systems, Computer Science, Engineering, and Business. Applications are submitted online via the KBTU admissions portal between March 1 and May 1, followed by online interviews in May (living and dormitory costs are self-funded).",
+      "documents": [
+        "Online KBTU Admission Form",
+        "Valid Passport Copy",
+        "High School / Bachelor's Diploma & Academic Transcripts",
+        "English Language Certificate (IELTS / TOEFL / Duolingo / STEP or KBTU KELET Test)",
+        "Motivation Letter (600 words in English)",
+        "2 Letters of Recommendation (for Master's)",
+        "Achievement & Olympiad Certificates (if any)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T08:28:41.916Z"
+    },
+    {
       "id": "sch_1797927852415_3ujfg",
       "title": "Study in Saudi Arabia Government Scholarship (External Grants)",
       "country": "Saudi Arabia",
