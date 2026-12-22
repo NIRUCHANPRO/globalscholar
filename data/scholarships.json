@@ -1,6 +1,35 @@
 {
   "approved": [
     {
+      "id": "sch_1797927717672_fbwr9",
+      "title": "Heydar Aliyev International Education Grant Program (Azerbaijan Government)",
+      "country": "Azerbaijan",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2027-02-16",
+      "deadline": "2027-04-15",
+      "officialUrl": "https://studyinazerbaijan.edu.az/financial-support",
+      "imageUrl": "",
+      "stipend": "100% Tuition Fee Waiver + Monthly Living Stipend (AZN 800/month covering accommodation, meals & utilities) + Round-Trip International Airfar",
+      "eligibility": "Open to citizens of OIC, Non-Aligned Movement (NAM — including India), Small Island Developing States, and partner countries. Strict age limits apply as of September 15, 2027: under 35 years for Bachelor's/General Medicine, under 40 years for Master's/Medical Residency, and under 45 years for PhD. Applicants must have at least 70% marks (7.0/10 CGPA) in their previous qualification and meet English proficiency requirements (IELTS 5.0+ for UG, 5.5+ for PG, or prior English-medium instruction). Applications follow a two-stage process: Stage 1 nomination via the home country's Ministry/Embassy (F",
+      "description": "The Heydar Aliyev International Education Grant Program, jointly administered by the Ministry of Foreign Affairs and the Ministry of Science and Education of the Republic of Azerbaijan, awards 100 fully funded scholarships annually to international students from eligible countries (including India) across Bachelor's, General Medicine (MBBS), Master's, Medical Residency, and PhD programs. The grant covers 100% tuition fees, round-trip international airfare, medical insurance plus an annual AZN 200 medical allowance, visa/registration fees, a language preparatory course (if required), and a monthly stipend of AZN 800. Candidates must first apply for official nomination through their home government authority/embassy (Stage 1) before registering on the centralized SIACAS portal (Stage 2).",
+      "documents": [
+        "Completed Nomination Form (Stage 1)",
+        "Valid Passport Copy",
+        "Certified & Translated Academic Diplomas & Transcripts (minimum 70% / 7.0 CGPA)",
+        "Official Medical Certificate (including HIV/AIDS & Hepatitis B/C Negative Tests)",
+        "Curriculum Vitae (CV)",
+        "Motivation Letter",
+        "Language Proficiency Certificate (IELTS 5.0 / TOEFL 40 for UG; IELTS 5.5 / TOEFL 50 for PG",
+        "or English Medium Proof)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T08:21:57.672Z"
+    },
+    {
       "id": "sch_1797927541656_p8oxx",
       "title": "Russian Government Scholarship (Government Quota - Rossotrudnichestvo)",
       "country": "Russia",
