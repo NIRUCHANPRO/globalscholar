@@ -1,6 +1,34 @@
 {
   "approved": [
     {
+      "id": "sch_1797923601330_ex47a",
+      "title": "JetBrains Foundation CSAI Scholarship (Neapolis University Pafos)",
+      "country": "Cyprus",
+      "degree": "Bachelor's",
+      "field": "Computer Science & AI",
+      "funding": "Fully Funded",
+      "type": "Merit-Based",
+      "openDate": "2027-02-02",
+      "deadline": "2027-04-28",
+      "officialUrl": "https://lp.jetbrains.com/academy/csai-program/",
+      "imageUrl": "",
+      "stipend": "100% Tuition Fee Waiver (€6,000/year value) + Free Student Accommodation + €300/month Living Stipend + Medical Insurance + Visa Processing F",
+      "eligibility": "Open to international students worldwide (including Indians) who have completed or are completing 12 years of high school education. Applicants must have strong skills in Mathematics and Programming/Informatics, pass an online proctored entrance test (10 Math + 6 Informatics problems), and clear a 40-minute technical interview. Up to 40 full scholarships are awarded per intake.",
+      "description": "The JetBrains Foundation CSAI Scholarship is a prestigious fully funded undergraduate award offered in partnership with Neapolis University Pafos (NUP) in Cyprus for the 4-year English-taught BSc in Computer Science and Artificial Intelligence. Up to 40 top-performing international students (including Indians) receive 100% tuition coverage, free accommodation, medical insurance, visa fee coverage, and a €300 monthly stipend, alongside internship and competitive programming (ICPC) opportunities with JetBrains. Selection is based on an online math and coding entrance test followed by a technical interview.",
+      "documents": [
+        "Application Form",
+        "Valid Passport or ID Copy",
+        "Secondary School Leaving Certificate & Transcripts (or Predicted Grades)",
+        "Personal Statement (max 500 words)",
+        "Curriculum Vitae (CV)",
+        "1 Reference Letter from Math/IT Teacher",
+        "English Proficiency Certificate (or Free University Password Test)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T07:13:21.330Z"
+    },
+    {
       "id": "sch_1797923324997_b68w9",
       "title": "TDTU International Scholarship",
       "country": "Vietnam",
