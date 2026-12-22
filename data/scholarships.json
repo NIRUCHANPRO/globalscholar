@@ -1,6 +1,34 @@
 {
   "approved": [
     {
+      "id": "sch_1797925434803_yrb70",
+      "title": "World in Serbia Project Scholarship (Serbian Government)",
+      "country": "Serbia",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2027-06-10",
+      "deadline": "2027-06-26",
+      "officialUrl": "https://welcometoserbia.gov.rs",
+      "imageUrl": "",
+      "stipend": "100% Tuition Fee Waiver + Free 1-Year Intensive Serbian Language Course + Monthly Stipend (RSD 18,000/month) + Free Student Dormitory Accomm",
+      "eligibility": "Open to citizens of Non-Aligned Movement (NAM) member and observer countries (including India) pursuing Bachelor's, Master's, or PhD degrees at accredited Serbian state universities. Strict age limits apply at enrolment: under 21 years for Bachelor's/integrated studies, under 25 years for Master's, and under 35 years for PhD. Applicants must have at least A1-level English or Serbian proficiency, commit to a 1-year Serbian language preparatory course (as degree coursework is taught in Serbian), and be nominated through the Embassy of the Republic of Serbia in their home country.",
+      "description": "The \"World in Serbia\" (Svet u Srbiji) Project Scholarship, funded by the Ministry of Education of the Republic of Serbia, is a prestigious fully funded European scholarship for students from Non-Aligned Movement (NAM) countries (including India) across Bachelor's, Master's, and Doctoral levels. The scholarship covers 100% tuition fees, a mandatory 1-year Serbian language preparatory course, free accommodation in state student dormitories, free daily meals in student canteens, diploma recognition, health insurance, and a monthly allowance of RSD 18,000 (international airfare is self-funded). Applications are submitted online in June and coordinated through the Embassy of Serbia in New Delhi.",
+      "documents": [
+        "Completed Online Application Form",
+        "Curriculum Vitae (CV) with Motivation Letter",
+        "Valid Passport Copy",
+        "Certified & Translated Academic Diplomas & Transcripts (in English or Serbian)",
+        "Official Medical Certificate with Test Results (not older than 6 months",
+        "translated into English/Serbian)",
+        "Official Nomination / Endorsement via Serbian Embassy or Home Ministry"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T07:43:54.804Z"
+    },
+    {
       "id": "sch_1797925282406_p0142",
       "title": "Mexican Government Excellence Scholarship (AMEXCID)",
       "country": "Mexico",
