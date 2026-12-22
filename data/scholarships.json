@@ -1,6 +1,35 @@
 {
   "approved": [
     {
+      "id": "sch_1797928285107_sv8zw",
+      "title": "PEC-G Brazilian Government Undergraduate Program (PEC-G / PEC-PLE)",
+      "country": "Brazil",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Tuition Waiver",
+      "type": "Government",
+      "openDate": "2027-03-31",
+      "deadline": "2027-05-09",
+      "officialUrl": "https://www.gov.br/mre/en/subjects/culture-and-education/educational-themes/study-opportunities-for-international-applicants/pec-g/pec-g-selection-process",
+      "imageUrl": "",
+      "stipend": "100% Tuition-Free Undergraduate Degree at Participating Brazilian Universities + Free 1-Year Portuguese Language & Culture Course (PEC-PLE) ",
+      "eligibility": "Open to citizens of 70+ participating developing countries (including India) residing outside Brazil who do not hold Brazilian citizenship or residency permits. Applicants must be at least 18 years old by January 1, 2028, hold a high school diploma with an overall average of at least 60%, and have a financial sponsor guaranteeing at least USD 300–400/month for living expenses in Brazil. No prior Portuguese is required if applying jointly for PEC-PLE (which provides a 1-year tuition-free Portuguese course in Brazil before starting the degree). Applications are free and processed through the Emb",
+      "description": "The Undergraduate Student Agreement Programme (PEC-G), jointly administered by Brazil's Ministry of Foreign Affairs (MRE) and Ministry of Education, offers tuition-free full Bachelor's degree placements (up to 1,400 spots annually) across all academic fields at participating Brazilian universities for students from partner countries (including India). There is no entrance exam or application fee, and students without Portuguese proficiency can apply through the combined PEC-PLE track to receive a free 1-year Portuguese language course in Brazil prior to their degree. While tuition is 100% waived, students must provide a financial guarantor to cover living expenses and airfare.",
+      "documents": [
+        "Online Pre-Registration Form",
+        "High School (Class 12) Diploma & Academic Transcripts (minimum 60% average)",
+        "Applicant & Parents Birth Certificates / ID Proof",
+        "Valid Passport Copy",
+        "Official Medical Certificate",
+        "Financial Sponsor Guarantee Letter & Income Proof (min. USD 300–400/month)",
+        "Registration Commitment Term (agreeing to return home post-graduation)",
+        "Celpe-Bras Certificate (only if applying directly without PEC-PLE)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T08:31:25.107Z"
+    },
+    {
       "id": "sch_1797928121916_4yn7s",
       "title": "KBTU International Merit Grant (Kazakh-British Technical University)",
       "country": "Kazakhstan",
