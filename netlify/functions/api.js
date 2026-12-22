@@ -36,12 +36,8 @@ async function readDB() {
   });
 
   if (res.status === 404) {
-    return {
-      sha: null,
-      data: { approved: [], pending: [], subscribers: [] }
-    };
+    return { sha: null, data: { approved: [], pending: [], subscribers: [] } };
   }
-
   if (!res.ok) {
     const errText = await res.text();
     throw new Error(`GitHub read error (${res.status}): ${errText}`);
@@ -66,11 +62,7 @@ async function writeDB(data, sha, commitMessage) {
   const url = `https://api.github.com/repos/${owner}/${repo}/contents/${FILE_PATH}`;
   const contentBase64 = Buffer.from(JSON.stringify(data, null, 2), "utf8").toString("base64");
 
-  const payload = {
-    message: commitMessage,
-    content: contentBase64,
-    branch
-  };
+  const payload = { message: commitMessage, content: contentBase64, branch };
   if (sha) payload.sha = sha;
 
   const res = await fetch(url, {
@@ -117,7 +109,7 @@ function sanitizeScholarship(input, isApproved = false) {
     description: clean(input.description, 1000),
     documents: docs.length
       ? docs
-      : ["Valid Passport", "Academic Transcripts", "Statement of Purpose (SOP)", "2 Letters of Recommendation (LOR)", "English/Language Proficiency Proof"],
+      : ["Valid Passport", "Academic Transcripts", "Statement of Purpose (SOP)", "2 Letters of Recommendation (LOR)", "Language Proficiency Proof"],
     submittedBy: clean(input.submittedBy, 80) || "Community",
     verified: isApproved,
     createdAt: input.createdAt || new Date().toISOString()
@@ -130,180 +122,221 @@ function verifyAdmin(password) {
   return String(password || "") === String(expected);
 }
 
-function addDays(dateStr, offsetDays) {
-  const base = dateStr ? new Date(dateStr) : new Date();
-  if (isNaN(base.getTime())) return null;
-  const d = new Date(base.getTime() + offsetDays * 86400000);
-  return d.toISOString().split("T")[0];
+// ==================== MULTI-MODEL AI ROADMAP ENGINE ====================
+
+function extractJSON(raw) {
+  if (!raw || typeof raw !== "string") throw new Error("Empty AI response");
+  const cleaned = raw.replace(/```json/gi, "").replace(/```/g, "").trim();
+  const start = cleaned.indexOf("{");
+  const end = cleaned.lastIndexOf("}");
+  if (start === -1 || end === -1 || end <= start) {
+    throw new Error("AI response did not contain valid JSON");
+  }
+  const parsed = JSON.parse(cleaned.slice(start, end + 1));
+  if (!Array.isArray(parsed.milestones) || parsed.milestones.length === 0) {
+    throw new Error("AI JSON missing milestones array");
+  }
+  return parsed;
 }
 
-function buildSmartFallbackRoadmap(profile, targets) {
+async function fetchWithTimeout(url, options, timeoutMs = 8000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function buildAIPrompt(profile, targets) {
   const today = new Date().toISOString().split("T")[0];
-  const targetList = targets.length
-    ? targets
-    : [
-        {
-          title: profile.customTargets || `${profile.targetCountries || "Global"} ${profile.targetDegree || "Undergraduate"} Scholarship`,
-          country: profile.targetCountries || "International",
-          openDate: addDays(today, 45),
-          deadline: addDays(today, 105),
-          documents: [
-            "Valid Passport (min 1 year validity)",
-            "Class 10th/12th or Latest Transcripts & Marksheets",
-            "Medium of Instruction (MOI) / Bonafide Certificate",
-            "Statement of Purpose (SOP) / Study Plan",
-            "2 Letters of Recommendation (LOR) from Teachers/Professors",
-            "IELTS / TOEFL / Target Language Certificate",
-            "Medical Fitness Certificate"
-          ]
-        }
-      ];
+  return `You are an elite international scholarship mentor helping a student win fully funded foreign scholarships.
+Generate a deeply personalized, practical, date-specific scholarship roadmap. DO NOT give generic filler advice — tailor every milestone, document, exam, and SOP strategy specifically to this student's academic stage, field, score, language status, and target scholarships/countries.
 
-  const allDocsSet = new Set([
-    "Valid Passport (check expiry)",
-    "Academic Transcripts & Marksheets (attested copies)",
-    "Bonafide & English Medium of Instruction Certificate",
-    "Updated CV / Academic Resume",
-    "Statement of Purpose (SOP) / Research Plan",
-    "2-3 Letters of Recommendation (LOR)"
-  ]);
+Today's Date: ${today}
 
-  const milestones = [];
+Student Profile:
+${JSON.stringify(profile, null, 2)}
 
-  targetList.forEach((sch) => {
-    (sch.documents || []).forEach((d) => allDocsSet.add(d));
-    const open = sch.openDate || addDays(sch.deadline || today, -60);
-    const deadline = sch.deadline || addDays(open, 60);
+Selected Scholarships from Directory (use their exact openDate, deadline, and documents if provided):
+${JSON.stringify(targets, null, 2)}
 
-    const prepStart = addDays(open, -45);
-    const docsReady = addDays(open, -15);
-    const finalReview = addDays(deadline, -10);
+Rules:
+1. If directory scholarships are empty, use the student's "customTargets" or "targetCountries" + "targetDegree" to plan for the real top matching foreign scholarships (e.g., MEXT, GKS, Stipendium Hungaricum, DAAD, Italy DSU, CSC, Erasmus, etc.) with realistic upcoming YYYY-MM-DD dates after ${today}.
+2. Create 6 to 10 chronological milestones sorted by date (YYYY-MM-DD), covering: Profile/Exam prep, School/College documents (Bonafide, MOI, Transcripts, Apostille/Notarization), SOP & LOR drafting, Application Opening Day action, Pre-submission audit, Final Deadline, and Interview/Written test prep.
+3. Make "strategyTips" hyper-specific (4-5 killer insider tips tailored to their score, field, and target countries).
+4. Make "documentsChecklist" comprehensive (8-12 exact documents needed across their target scholarships).
+5. Return ONLY raw valid JSON (no markdown, no explanation outside JSON) matching this exact schema:
+{
+  "summary": "3-sentence personalized executive strategy for this student",
+  "strategyTips": ["specific tip 1", "specific tip 2", "specific tip 3", "specific tip 4"],
+  "documentsChecklist": ["doc 1", "doc 2", "doc 3"],
+  "milestones": [
+    {
+      "scholarship": "Exact Scholarship Name",
+      "country": "Country",
+      "phase": "Short Phase Label",
+      "date": "YYYY-MM-DD",
+      "title": "Actionable Milestone Title",
+      "details": "Detailed 2-3 sentence instructions on exactly what to prepare, which document to get signed/attested, and pitfalls to avoid."
+    }
+  ]
+}`;
+}
 
-    milestones.push({
-      scholarship: sch.title,
-      country: sch.country || "Global",
-      phase: "Phase 1: Profile & Exam Prep",
-      date: prepStart,
-      title: `Start preparation for ${sch.title}`,
-      details: `Shortlist universities/courses for ${profile.field || "your field"}, request Bonafide/Transcripts from school/college, and start IELTS/TOEFL or language prep.`
-    });
-
-    milestones.push({
-      scholarship: sch.title,
-      country: sch.country || "Global",
-      phase: "Phase 2: Documents & SOP Lock",
-      date: docsReady,
-      title: `Finalize SOP, LORs & Attested Docs (${sch.title})`,
-      details: `Get 2 signed LORs from teachers, draft customized SOP highlighting your ${profile.score || "academic"} record and projects, and scan all PDFs cleanly.`
-    });
-
-    milestones.push({
-      scholarship: sch.title,
-      country: sch.country || "Global",
-      phase: "Phase 3: Application Window Opens",
-      date: open,
-      title: `Application Opens — ${sch.title}`,
-      details: `Portal opens! Create your official applicant account, double-check eligibility rules, and start filling the form early to avoid last-week server crashes.`
-    });
-
-    milestones.push({
-      scholarship: sch.title,
-      country: sch.country || "Global",
-      phase: "Phase 4: Pre-Submission Audit",
-      date: finalReview,
-      title: `Final Check & Submit (${sch.title})`,
-      details: `Verify every spelling against passport, upload notarized/translated files if required, and submit at least 7-10 days before the deadline.`
-    });
-
-    milestones.push({
-      scholarship: sch.title,
-      country: sch.country || "Global",
-      phase: "Final Deadline",
-      date: deadline,
-      title: `LAST DATE — ${sch.title}`,
-      details: `Official closing deadline for ${sch.title}. Confirm submission receipt email and prepare for interviews/written exams.`
-    });
+async function callGeminiModel(model, apiKey, prompt) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+  const res = await fetchWithTimeout(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.55,
+        responseMimeType: "application/json"
+      }
+    })
   });
 
-  milestones.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  if (!res.ok) {
+    const errBody = await res.text();
+    throw new Error(`HTTP ${res.status}: ${errBody.slice(0, 140)}`);
+  }
 
-  return {
-    engine: "Smart Scholarship Planner",
-    summary: `Personalized roadmap for ${profile.name || "Student"} (${profile.currentLevel || "Student"} targeting ${profile.targetDegree || "Abroad Degree"} in ${profile.field || "Preferred Field"}). Covering ${targetList.length} scholarship target(s) with exact date triggers.`,
-    strategyTips: [
-      `Highlight practical projects, olympiads, or leadership alongside your ${profile.score || "academic score"} in your SOP.`,
-      `Keep both digital PDFs (under 2MB) and physical attested copies ready 30 days before the first opening date.`,
-      `If applying to multiple countries, tailor a separate Study Plan for each country's education system.`
-    ],
-    documentsChecklist: Array.from(allDocsSet),
-    milestones
-  };
+  const json = await res.json();
+  const text = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  const parsed = extractJSON(text);
+  parsed.engine = `Gemini AI (${model})`;
+  return parsed;
+}
+
+async function callGroqModel(model, apiKey, prompt) {
+  const res = await fetchWithTimeout("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`
+    },
+    body: JSON.stringify({
+      model,
+      temperature: 0.5,
+      response_format: { type: "json_object" },
+      messages: [
+        { role: "system", content: "You are an expert foreign scholarship advisor. Always respond with strict valid JSON only." },
+        { role: "user", content: prompt }
+      ]
+    })
+  });
+
+  if (!res.ok) {
+    const errBody = await res.text();
+    throw new Error(`HTTP ${res.status}: ${errBody.slice(0, 140)}`);
+  }
+
+  const json = await res.json();
+  const text = json?.choices?.[0]?.message?.content || "";
+  const parsed = extractJSON(text);
+  parsed.engine = `Groq AI (${model})`;
+  return parsed;
+}
+
+async function callOpenRouterModel(model, apiKey, prompt) {
+  const res = await fetchWithTimeout("https://openrouter.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+      "HTTP-Referer": "https://globalscholar.ai",
+      "X-Title": "GlobalScholar AI"
+    },
+    body: JSON.stringify({
+      model,
+      temperature: 0.5,
+      messages: [
+        { role: "system", content: "Respond with strict valid JSON only. No markdown." },
+        { role: "user", content: prompt }
+      ]
+    })
+  });
+
+  if (!res.ok) {
+    const errBody = await res.text();
+    throw new Error(`HTTP ${res.status}: ${errBody.slice(0, 140)}`);
+  }
+
+  const json = await res.json();
+  const text = json?.choices?.[0]?.message?.content || "";
+  const parsed = extractJSON(text);
+  parsed.engine = `OpenRouter AI (${model})`;
+  return parsed;
 }
 
 async function generateAIRoadmap(profile, targets) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return buildSmartFallbackRoadmap(profile, targets);
-  }
+  const geminiKey = process.env.GEMINI_API_KEY;
+  const groqKey = process.env.GROQ_API_KEY;
+  const openRouterKey = process.env.OPENROUTER_API_KEY;
 
-  const prompt = `You are an expert foreign scholarship advisor for students.
-Create a detailed, realistic, date-based scholarship application roadmap in JSON format ONLY (no markdown, no code fences).
-
-Student Profile:
-${JSON.stringify(profile)}
-
-Target Scholarships:
-${JSON.stringify(targets)}
-
-Today's Date: ${new Date().toISOString().split("T")[0]}
-
-Return STRICT JSON matching this schema:
-{
-  "engine": "Gemini AI Advisor",
-  "summary": "2-3 sentence personalized strategy summary",
-  "strategyTips": ["tip 1", "tip 2", "tip 3", "tip 4"],
-  "documentsChecklist": ["doc 1", "doc 2", "..."],
-  "milestones": [
-    {
-      "scholarship": "Scholarship Name",
-      "country": "Country",
-      "phase": "Phase Name",
-      "date": "YYYY-MM-DD",
-      "title": "Short Action Title",
-      "details": "Concrete step explaining what documents/actions to finish by this date"
-    }
-  ]
-}
-Include exact dates before openDate, on openDate, 10 days before deadline, and on deadline for each scholarship.`;
-
-  try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.4,
-            responseMimeType: "application/json"
-          }
-        })
-      }
+  if (!geminiKey && !groqKey && !openRouterKey) {
+    throw new Error(
+      "Koi bhi AI API Key set nahi hai! Netlify Environment Variables mein GEMINI_API_KEY ya GROQ_API_KEY add karke redeploy karo."
     );
-
-    if (!res.ok) throw new Error("Gemini API non-OK response");
-    const json = await res.json();
-    const text = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    const parsed = JSON.parse(text);
-    if (!parsed.milestones || !Array.isArray(parsed.milestones)) {
-      throw new Error("Invalid AI schema");
-    }
-    return parsed;
-  } catch (err) {
-    return buildSmartFallbackRoadmap(profile, targets);
   }
+
+  const prompt = buildAIPrompt(profile, targets);
+  const attempts = [];
+
+  // 1. Try Gemini Models (Priority 1)
+  if (geminiKey) {
+    const geminiModels = [
+      "gemini-2.5-flash",
+      "gemini-2.5-flash-lite",
+      "gemini-2.0-flash",
+      "gemini-1.5-flash"
+    ];
+    for (const model of geminiModels) {
+      try {
+        return await callGeminiModel(model, geminiKey, prompt);
+      } catch (err) {
+        attempts.push(`Gemini[${model}]: ${err.message}`);
+      }
+    }
+  }
+
+  // 2. Try Groq Models (Ultra-Fast Backup)
+  if (groqKey) {
+    const groqModels = [
+      "llama-3.3-70b-versatile",
+      "llama-3.1-8b-instant"
+    ];
+    for (const model of groqModels) {
+      try {
+        return await callGroqModel(model, groqKey, prompt);
+      } catch (err) {
+        attempts.push(`Groq[${model}]: ${err.message}`);
+      }
+    }
+  }
+
+  // 3. Try OpenRouter Free Models (Extra Backup)
+  if (openRouterKey) {
+    const orModels = [
+      "google/gemini-2.0-flash-exp:free",
+      "meta-llama/llama-3.3-70b-instruct:free"
+    ];
+    for (const model of orModels) {
+      try {
+        return await callOpenRouterModel(model, openRouterKey, prompt);
+      } catch (err) {
+        attempts.push(`OpenRouter[${model}]: ${err.message}`);
+      }
+    }
+  }
+
+  throw new Error(`Saare AI models fail ho gaye. Details: ${attempts.join(" | ")}`);
 }
+
+// ==================== MAIN NETLIFY HANDLER ====================
 
 exports.handler = async (event) => {
   if (event.httpMethod === "OPTIONS") {
@@ -311,7 +344,6 @@ exports.handler = async (event) => {
   }
 
   try {
-    // Public GET: Fetch approved scholarships
     if (event.httpMethod === "GET") {
       const { data } = await readDB();
       return respond(200, { ok: true, approved: data.approved });
@@ -324,7 +356,6 @@ exports.handler = async (event) => {
     const body = JSON.parse(event.body || "{}");
     const { action } = body;
 
-    // 1. Public Scholarship Appeal Submission
     if (action === "submit") {
       const item = sanitizeScholarship(body.scholarship || {}, false);
       if (!item.title || !item.country || !item.officialUrl) {
@@ -336,7 +367,6 @@ exports.handler = async (event) => {
       return respond(200, { ok: true, message: "Submitted for admin review!", id: item.id });
     }
 
-    // 2. Newsletter Subscribe
     if (action === "subscribe") {
       const email = String(body.email || "").trim().toLowerCase();
       if (!email || !email.includes("@")) {
@@ -350,13 +380,11 @@ exports.handler = async (event) => {
       return respond(200, { ok: true, message: "Subscribed successfully!" });
     }
 
-    // 3. AI Roadmap Generator
     if (action === "generate_roadmap") {
       const roadmap = await generateAIRoadmap(body.profile || {}, body.scholarships || []);
       return respond(200, { ok: true, roadmap });
     }
 
-    // 4. Admin Actions (Password Protected)
     if (action && action.startsWith("admin_")) {
       if (!verifyAdmin(body.password)) {
         return respond(401, { ok: false, error: "Wrong Admin Password!" });
