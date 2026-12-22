@@ -1,6 +1,34 @@
 {
   "approved": [
     {
+      "id": "sch_1797927541656_p8oxx",
+      "title": "Russian Government Scholarship (Government Quota - Rossotrudnichestvo)",
+      "country": "Russia",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2026-12-15",
+      "deadline": "2027-01-15",
+      "officialUrl": "https://rs.gov.ru",
+      "imageUrl": "",
+      "stipend": "100% Tuition Fee Waiver for Entire Degree + Monthly Academic Stipend (approx. RUB 3,000–6,400/month) + Free 1-Year Russian Language Preparat",
+      "eligibility": "Open to foreign citizens worldwide (including Indians—over 200 quota seats allocated to India annually) applying for Bachelor's, Specialist (Medicine/Engineering), Master's, or PhD programs at Russian state universities. No IELTS, TOEFL, or prior Russian language knowledge is required—applicants without Russian proficiency receive a free 1-year preparatory language year before degree coursework. Candidates may rank up to 6 universities (maximum 2 in Moscow and 2 in St. Petersburg) and undergo Stage 1 screening via the Russian House in New Delhi (Rossotrudnichestvo).",
+      "description": "The Russian Government Scholarship (Quota of the Government of the Russian Federation), administered by the Ministry of Science and Higher Education and Rossotrudnichestvo (Russian House in New Delhi for India), awards up to 30,000 state-funded seats annually (including 200+ dedicated seats for Indian students) across Bachelor's, Specialist/MBBS, Master's, and PhD programs. The scholarship covers 100% tuition fees, a monthly academic stipend, subsidized dormitory housing, and a free 1-year Russian language preparatory course (no IELTS/TOEFL required; airfare and health insurance are self-funded).",
+      "documents": [
+        "Online Quota Application Form",
+        "Valid Passport Copy (with Notarized Russian Translation)",
+        "Highest Educational Certificates & Academic Transcripts (with Notarized Russian Translation)",
+        "Official Medical Certificate & Negative HIV/AIDS Test Report (with Russian Translation)",
+        "Recent Passport Size Photograph",
+        "Curriculum Vitae (CV) & Achievements Portfolio",
+        "Research Proposal & List of Publications (for PhD applicants only)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T08:19:01.656Z"
+    },
+    {
       "id": "sch_1797927130631_vhuzb",
       "title": "Türkiye Bursları (Turkish Government Scholarship)",
       "country": "Turkey",
