@@ -1,6 +1,36 @@
 {
   "approved": [
     {
+      "id": "sch_1797927130631_vhuzb",
+      "title": "Türkiye Bursları (Turkish Government Scholarship)",
+      "country": "Turkey",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2026-01-10",
+      "deadline": "2027-02-20",
+      "officialUrl": "https://www.turkiyeburslari.gov.tr/",
+      "imageUrl": "",
+      "stipend": "100% Tuition Fee Waiver + University Placement + Monthly Stipend (6,500 TL/month for Bachelor's, 9,500 TL/month for Master's, 13,000 TL/mont",
+      "eligibility": "Open to citizens of all countries (including India) who do not hold Turkish citizenship and are not currently enrolled in a Turkish university at the same level. Minimum academic scores: 70% for Associate/Bachelor's, 75% for Master's/PhD, and 90% for Health Sciences (Medicine, Dentistry, Pharmacy). Strict age limits apply: under 21 for Bachelor's, under 30 for Master's, and under 35 for PhD. Applicants can select up to 12 university/program preferences in one free online application.",
+      "description": "Türkiye Bursları (Türkiye Scholarships), funded by the Government of the Republic of Türkiye (YTB), is one of the world's most comprehensive fully funded scholarships for international students (including Indians) across Associate, Bachelor's, Master's, and PhD levels. The award includes automatic university placement (up to 12 choices), 100% tuition waiver, free dormitory accommodation, round-trip flight tickets, general health insurance, a 1-year Turkish language course, and a monthly living stipend of 6,500 TL (UG), 9,500 TL (Master's), or 13,000 TL (PhD). Applications are completely free and submitted online via the TBBS portal from January 10 to February 20, 2027.",
+      "documents": [
+        "Online TBBS Application Form",
+        "Valid Passport / National ID Copy",
+        "Recent Passport Size Photograph",
+        "High School / Bachelor's / Master's Diploma & Academic Transcripts",
+        "Letter of Intent / Statement of Purpose",
+        "1–2 Letters of Recommendation",
+        "International Exam Scores (SAT/GRE/GMAT - required only for select programs)",
+        "Language Proficiency Certificate (IELTS/TOEFL - required only for English-taught programs)",
+        "Research Proposal (for PhD applicants only)"
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T08:12:10.631Z"
+    },
+    {
       "id": "sch_1797926970907_5v2lu",
       "title": "Stipendium Hungaricum Scholarship Programme (Hungarian Government)",
       "country": "Hungary",
