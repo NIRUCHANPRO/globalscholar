@@ -1,6 +1,36 @@
 {
   "approved": [
     {
+      "id": "sch_1797921886303_s98i4",
+      "title": "KNB Scholarship (Kemitraan Negara Berkembang)",
+      "country": "Indonesia",
+      "degree": "Bachelor's",
+      "field": "All Fields",
+      "funding": "Fully Funded",
+      "type": "Government",
+      "openDate": "2027-02-02",
+      "deadline": "2027-03-31",
+      "officialUrl": "https://knb.kemdiktisaintek.go.id",
+      "imageUrl": "",
+      "stipend": "100% Tuition Waiver, Monthly Living Allowance, Settlement Allowance, Book & Research Allowance, Health Insurance, Round-trip Economy Airfare",
+      "eligibility": "Citizens of developing countries (including India). Max age: 21 for Bachelor's, 35 for Master's, 40 for PhD. Minimum English score: IELTS 5.5 / TOEFL iBT 53 (UG), IELTS 6.0 / TOEFL iBT 61 (Master's), IELTS 6.0–7.0 / TOEFL iBT 71–90 (PhD). Must pass 1-year BIPA Indonesian language prep as degree classes are taught in Bahasa Indonesia.",
+      "description": "The KNB (Kemitraan Negara Berkembang) Scholarship is a prestigious fully funded award offered by the Government of Indonesia (Ministry of Higher Education, Science, and Technology) for students from developing countries, including India, to pursue Bachelor's, Master's, or PhD degrees at top Indonesian universities (such as UI, ITB, and UGM). The scholarship covers full tuition fees, a monthly living allowance, book and research allowances, health insurance, settlement allowance, and round-trip international airfare. Prior to regular degree coursework in Bahasa Indonesia, scholars complete a mandatory 1-year Indonesian language (BIPA) preparatory program. Indian applicants must first obtain a recommendation letter from the Embassy of Indonesia in New Delhi before submitting their online application on the official KNB portal.",
+      "documents": [
+        "Valid Passport (min. 2 years validity)",
+        "Legalized Degree Certificate & Transcripts (in English/Bahasa)",
+        "Indonesian Embassy Recommendation Letter",
+        "2 Academic/Employer Recommendation Letters",
+        "English Proficiency Certificate (IELTS/TOEFL/TOEIC)",
+        "Curriculum Vitae (CV)",
+        "Medical & Drug Test Report (issued within 3 months)",
+        "5-minute Intro Video (YouTube link)",
+        "Statement of Purpose / Research Proposal (for PhD)."
+      ],
+      "submittedBy": "Community",
+      "verified": true,
+      "createdAt": "2026-12-22T06:44:46.303Z"
+    },
+    {
       "id": "sch_1797921304660_gzc3c",
       "title": "MOE Taiwan Scholarship (Ministry of Education Taiwan Scholarship)",
       "country": "Taiwan",
